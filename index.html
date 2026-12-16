@@ -465,6 +465,69 @@
     </div>
   </footer>
 
+  <!-- POPUP DE BIENVENIDA CON VIDEO DE 11 SEGUNDOS (1 VEZ CADA 24 HORAS) -->
+  <div id="welcome-video-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-emerald-900/15 relative">
+      <div class="bg-cai-navy text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="welcome-popup-badge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">
+            Bienvenida Institucional · 11s
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="welcome-video-timer" class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded-lg text-white">
+            00:11
+          </span>
+          <button onclick="dismissWelcomePopup()" aria-label="Cerrar bienvenida" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-black relative aspect-video w-full flex items-center justify-center overflow-hidden">
+        <video
+          id="welcome-promo-video"
+          class="w-full h-full object-cover"
+          autoplay
+          muted
+          playsinline
+          preload="metadata">
+        </video>
+
+        <div id="welcome-video-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-cai-navy via-[#224e38] to-cai-blue text-white p-6 text-center flex-col items-center justify-center">
+          <div class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center text-3xl mb-3">
+            <i class="fa-solid fa-video"></i>
+          </div>
+          <h4 class="font-display font-extrabold text-xl">Colegio Amigos de Israel · Santa Ana</h4>
+          <p class="text-sm text-emerald-100/90 max-w-md mt-1.5">
+            Configura el enlace de tu video de 11 segundos en el Panel Admin (pestaña 1) para reproducirlo aquí al abrir la página.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 bg-cai-slate flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 id="welcome-popup-title" class="font-display font-extrabold text-lg text-cai-navy">
+            ¡Bienvenidos al Colegio Amigos de Israel!
+          </h3>
+          <p id="welcome-popup-sub" class="text-xs text-slate-600 mt-0.5">
+            Este mensaje se muestra una sola vez cada 24 horas al ingresar al sitio.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="welcome-mute-btn" type="button" onclick="toggleWelcomeMute()" class="bg-white hover:bg-cai-light text-cai-navy border border-emerald-900/15 font-bold px-3.5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition">
+            <i id="welcome-mute-icon" class="fa-solid fa-volume-xmark"></i>
+            <span id="welcome-mute-label">Activar audio</span>
+          </button>
+          <button type="button" onclick="dismissWelcomePopup()" class="bg-cai-blue hover:bg-cai-navy text-white font-extrabold px-4 py-2.5 rounded-xl text-xs transition">
+            Entrar al sitio
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ADMISSION / NUEVO INGRESO 2027 MODAL -->
   <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-emerald-900/10">
@@ -653,6 +716,37 @@
                 <button type="button" onclick="clearImageField('logo')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2.5 rounded-xl text-xs font-bold">
                   Quitar
                 </button>
+              </div>
+            </div>
+
+            <!-- POPUP DE BIENVENIDA CON VIDEO DE 11 SEGUNDOS -->
+            <div class="sm:col-span-2 bg-cai-light/60 p-5 rounded-2xl border-2 border-cai-blue/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-extrabold text-sm text-cai-navy">
+                    <i class="fa-solid fa-clapperboard mr-1.5 text-cai-blue"></i>Popup de Bienvenida (Video de 11 Segundos · 1 vez cada 24h)
+                  </h4>
+                  <p class="text-[11px] text-slate-600">Pega el enlace directo del video (`.mp4` / `.webm`) de bienvenida. Se detendrá automáticamente a los 11 segundos y no volverá a abrirse hasta cumplir 24 horas.</p>
+                </div>
+                <button type="button" onclick="triggerWelcomePopupPreview()" class="bg-cai-navy hover:bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                  <i class="fa-solid fa-play mr-1"></i> Probar Popup Ahora
+                </button>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">URL del Video de Bienvenida (11s)</label>
+                  <input id="edit-welcome-video-url" type="url" placeholder="https://.../bienvenida-cai-11s.mp4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Popup</label>
+                  <input id="edit-welcome-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold" />
+                </div>
+                <div class="flex items-end">
+                  <label class="inline-flex items-center gap-2 text-xs font-bold text-cai-navy bg-white border border-slate-200 px-3.5 py-2.5 rounded-xl w-full cursor-pointer">
+                    <input id="edit-welcome-enabled" type="checkbox" class="rounded text-cai-blue focus:ring-cai-blue" />
+                    <span>Activar popup de bienvenida cada 24 horas</span>
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -927,6 +1021,9 @@
     // ==========================================
     const REGISTRO_ACADEMICO_WA = "50379684174";
     const COLECTURIA_WA = "50363114444";
+    const WELCOME_VIDEO_MAX_SECONDS = 11;
+    const WELCOME_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 horas
+    const WELCOME_STORAGE_KEY = "cai_welcome_video_last_shown_24h";
 
     const DEFAULT_LEVELS_INFO = {
       parvularia: {
@@ -977,6 +1074,9 @@
       schoolName: "COLEGIO AMIGOS DE ISRAEL",
       schoolSub: "Santa Ana · Educación con Valores",
       logoUrl: "",
+      welcomeVideoUrl: "",
+      welcomeTitle: "¡Bienvenidos al Colegio Amigos de Israel!",
+      welcomeEnabled: true,
       topbarBadge: "Matrícula Abierta 2027",
       address: "Km 67 Calle Bypass, Carretera a Metapán, Santa Ana, El Salvador.",
       routeInfo: "Ruta de buses 51F con parada accesible frente al sector Bypass.",
@@ -1069,6 +1169,153 @@
     let siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
     let currentSlide = 0;
     let currentLevelKey = 'parvularia';
+    let welcomeCountdownInterval = null;
+    let welcomeAutoCloseTimer = null;
+    let welcomeHasTriggeredOnSession = false;
+
+    // ==========================================
+    // POPUP DE BIENVENIDA (11s · 1 VEZ CADA 24H)
+    // ==========================================
+    function markWelcomeShownFor24Hours() {
+      try {
+        localStorage.setItem(WELCOME_STORAGE_KEY, String(Date.now()));
+      } catch (e) {}
+    }
+
+    function canShowWelcomePopupNow() {
+      if (siteData.welcomeEnabled === false) return false;
+      try {
+        const lastShownRaw = localStorage.getItem(WELCOME_STORAGE_KEY);
+        if (!lastShownRaw) return true;
+        const lastShown = parseInt(lastShownRaw, 10);
+        if (!Number.isFinite(lastShown)) return true;
+        return (Date.now() - lastShown) >= WELCOME_COOLDOWN_MS;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function clearWelcomeTimers() {
+      if (welcomeCountdownInterval) {
+        clearInterval(welcomeCountdownInterval);
+        welcomeCountdownInterval = null;
+      }
+      if (welcomeAutoCloseTimer) {
+        clearTimeout(welcomeAutoCloseTimer);
+        welcomeAutoCloseTimer = null;
+      }
+    }
+
+    function dismissWelcomePopup() {
+      clearWelcomeTimers();
+      markWelcomeShownFor24Hours();
+      const modal = document.getElementById('welcome-video-modal');
+      const videoEl = document.getElementById('welcome-promo-video');
+      if (videoEl) {
+        try {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.load();
+        } catch (e) {}
+      }
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function toggleWelcomeMute() {
+      const videoEl = document.getElementById('welcome-promo-video');
+      const iconEl = document.getElementById('welcome-mute-icon');
+      const labelEl = document.getElementById('welcome-mute-label');
+      if (!videoEl) return;
+      videoEl.muted = !videoEl.muted;
+      if (!videoEl.muted) {
+        videoEl.play().catch(() => {});
+        iconEl.className = 'fa-solid fa-volume-high';
+        labelEl.textContent = 'Silenciar';
+      } else {
+        iconEl.className = 'fa-solid fa-volume-xmark';
+        labelEl.textContent = 'Activar audio';
+      }
+    }
+
+    function openWelcomePopup(forcePreview = false) {
+      if (!forcePreview && (welcomeHasTriggeredOnSession || !canShowWelcomePopupNow())) {
+        return;
+      }
+      welcomeHasTriggeredOnSession = true;
+      if (!forcePreview) {
+        markWelcomeShownFor24Hours();
+      }
+
+      clearWelcomeTimers();
+
+      const modal = document.getElementById('welcome-video-modal');
+      const videoEl = document.getElementById('welcome-promo-video');
+      const fallbackEl = document.getElementById('welcome-video-fallback');
+      const titleEl = document.getElementById('welcome-popup-title');
+      const timerEl = document.getElementById('welcome-video-timer');
+      const muteIcon = document.getElementById('welcome-mute-icon');
+      const muteLabel = document.getElementById('welcome-mute-label');
+
+      titleEl.textContent = siteData.welcomeTitle || DEFAULT_SITE_DATA.welcomeTitle;
+      const videoUrl = (siteData.welcomeVideoUrl || '').trim();
+
+      let remaining = WELCOME_VIDEO_MAX_SECONDS;
+      timerEl.textContent = `00:${String(remaining).padStart(2, '0')}`;
+
+      if (videoEl && muteIcon && muteLabel) {
+        videoEl.muted = true;
+        muteIcon.className = 'fa-solid fa-volume-xmark';
+        muteLabel.textContent = 'Activar audio';
+      }
+
+      if (videoUrl) {
+        fallbackEl.classList.add('hidden');
+        fallbackEl.classList.remove('flex');
+        videoEl.classList.remove('hidden');
+        videoEl.src = videoUrl;
+        videoEl.currentTime = 0;
+
+        videoEl.ontimeupdate = () => {
+          if (videoEl.currentTime >= WELCOME_VIDEO_MAX_SECONDS) {
+            dismissWelcomePopup();
+          }
+        };
+        videoEl.onended = () => {
+          dismissWelcomePopup();
+        };
+        videoEl.onerror = () => {
+          videoEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+          fallbackEl.classList.add('flex');
+        };
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.add('flex');
+      }
+
+      modal.classList.remove('hidden');
+
+      welcomeCountdownInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          timerEl.textContent = '00:00';
+          dismissWelcomePopup();
+        } else {
+          timerEl.textContent = `00:${String(remaining).padStart(2, '0')}`;
+        }
+      }, 1000);
+
+      welcomeAutoCloseTimer = setTimeout(() => {
+        dismissWelcomePopup();
+      }, WELCOME_VIDEO_MAX_SECONDS * 1000);
+    }
+
+    function triggerWelcomePopupPreview() {
+      collectFormDataIntoSiteData();
+      openWelcomePopup(true);
+    }
 
     window.getLocalNextSequence = () => {
       const current = parseInt(localStorage.getItem('cai_reserva_seq_2027') || '0', 10);
@@ -1118,6 +1365,7 @@
       siteData.wa1 = REGISTRO_ACADEMICO_WA;
       siteData.wa2 = COLECTURIA_WA;
       renderAll();
+      openWelcomePopup(false);
 
       const waitDb = setInterval(() => {
         if (window.subscribeSiteConfigFromDB) {
@@ -1787,6 +2035,9 @@
     function populateCmsEditors() {
       document.getElementById('edit-school-name').value = siteData.schoolName;
       document.getElementById('edit-school-sub').value = siteData.schoolSub;
+      document.getElementById('edit-welcome-video-url').value = siteData.welcomeVideoUrl || '';
+      document.getElementById('edit-welcome-title').value = siteData.welcomeTitle || DEFAULT_SITE_DATA.welcomeTitle;
+      document.getElementById('edit-welcome-enabled').checked = siteData.welcomeEnabled !== false;
       document.getElementById('edit-topbar-badge').value = siteData.topbarBadge;
       document.getElementById('edit-wa-1').value = REGISTRO_ACADEMICO_WA;
       document.getElementById('edit-wa-2').value = COLECTURIA_WA;
@@ -1970,6 +2221,9 @@
       if (schoolNameEl) {
         siteData.schoolName = schoolNameEl.value;
         siteData.schoolSub = document.getElementById('edit-school-sub').value;
+        siteData.welcomeVideoUrl = document.getElementById('edit-welcome-video-url').value.trim();
+        siteData.welcomeTitle = document.getElementById('edit-welcome-title').value.trim() || DEFAULT_SITE_DATA.welcomeTitle;
+        siteData.welcomeEnabled = document.getElementById('edit-welcome-enabled').checked;
         siteData.topbarBadge = document.getElementById('edit-topbar-badge').value;
         siteData.wa1 = REGISTRO_ACADEMICO_WA;
         siteData.wa2 = COLECTURIA_WA;
