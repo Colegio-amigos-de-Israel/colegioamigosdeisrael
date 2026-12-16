@@ -94,7 +94,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Brand Logo (Redondo sin trazo) -->
+        <!-- Brand Logo -->
         <a href="#inicio" class="flex items-center gap-3.5 group">
           <div class="w-12 h-12 rounded-full bg-cai-light flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition">
             <img id="ui-logo-img" src="" alt="Escudo Colegio Amigos de Israel" class="w-full h-full object-cover rounded-full hidden" />
@@ -391,7 +391,7 @@
           <iframe
             id="ui-map-iframe"
             title="Mapa Colegio Amigos de Israel Santa Ana"
-            src="https://www.google.com/maps?q=14.0125,-89.5597&z=15&output=embed"
+            src="https://maps.google.com/maps?q=14.0125,-89.5597&t=&z=16&ie=UTF8&iwloc=&output=embed"
             class="w-full h-full min-h-[380px] border-0"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
@@ -546,7 +546,7 @@
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="font-display text-xl font-extrabold text-cai-navy">Panel de Administración CAI</h3>
-      <p class="text-xs text-slate-500 mt-1">Gestión web, ubicación en mapa, carga directa de imágenes en Firebase y reservas 2027.</p>
+      <p class="text-xs text-slate-500 mt-1">Gestión web, oferta educativa, mapa, imágenes en Firebase y reservas 2027.</p>
       <form onsubmit="verifyAdminLogin(event)" class="mt-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario</label>
@@ -575,7 +575,7 @@
           </div>
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Base de Datos CAI</h3>
-            <p class="text-[11px] text-emerald-100">Las imágenes, mapa y textos se guardan directo en Firebase Realtime Database</p>
+            <p class="text-[11px] text-emerald-100">Las imágenes, etapas educativas, mapa y textos se guardan directo en Firebase</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
@@ -603,14 +603,17 @@
         <button onclick="switchCmsTab('hero')" id="cmstab-hero" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
           <i class="fa-solid fa-images mr-1.5"></i>2. Carrusel Hero
         </button>
+        <button onclick="switchCmsTab('levels')" id="cmstab-levels" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
+          <i class="fa-solid fa-graduation-cap mr-1.5"></i>3. Oferta Educativa (Etapas)
+        </button>
         <button onclick="switchCmsTab('news')" id="cmstab-news" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-newspaper mr-1.5"></i>3. Noticias & Agenda
+          <i class="fa-solid fa-newspaper mr-1.5"></i>4. Noticias & Agenda
         </button>
         <button onclick="switchCmsTab('leads')" id="cmstab-leads" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-user-check mr-1.5"></i>4. Reservas Nuevo Ingreso 2027
+          <i class="fa-solid fa-user-check mr-1.5"></i>5. Reservas 2027
         </button>
         <button onclick="switchCmsTab('security')" id="cmstab-security" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-key mr-1.5"></i>5. Credenciales Admin
+          <i class="fa-solid fa-key mr-1.5"></i>6. Credenciales
         </button>
       </div>
 
@@ -662,7 +665,7 @@
                   </div>
                   <div>
                     <h4 class="font-display font-extrabold text-sm text-cai-navy">Ubicación en Google Maps (Dónde queda el colegio)</h4>
-                    <p class="text-[11px] text-slate-600">Escribe el nombre del colegio, dirección o pega coordenadas GPS de Google Maps (ej. <code>14.0125,-89.5597</code>).</p>
+                    <p class="text-[11px] text-slate-600">Pega las coordenadas GPS (<code>14.0125,-89.5597</code>) o el enlace copiado desde Google Maps para marcar el pin exacto.</p>
                   </div>
                 </div>
                 <button type="button" onclick="previewAdminMap()" class="bg-cai-navy hover:bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition">
@@ -672,8 +675,8 @@
 
               <div class="grid sm:grid-cols-3 gap-3">
                 <div class="sm:col-span-3">
-                  <label class="block text-xs font-bold text-cai-navy uppercase mb-1">Buscar Lugar o Coordenadas GPS del Colegio *</label>
-                  <input id="edit-map-query" type="text" oninput="previewAdminMap()" placeholder="Ej. Colegio Amigos de Israel, Santa Ana o 14.0125,-89.5597" class="w-full px-3.5 py-2.5 rounded-xl border border-cai-blue/30 bg-white text-sm font-medium" />
+                  <label class="block text-xs font-bold text-cai-navy uppercase mb-1">Coordenadas GPS o Enlace de Google Maps *</label>
+                  <input id="edit-map-query" type="text" oninput="previewAdminMap()" placeholder="Ej. 14.0125,-89.5597 o enlace de Google Maps" class="w-full px-3.5 py-2.5 rounded-xl border border-cai-blue/30 bg-white text-sm font-medium" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Pin en el Mapa</label>
@@ -689,7 +692,7 @@
                 <iframe
                   id="admin-map-preview-iframe"
                   title="Vista previa del mapa en panel"
-                  src="https://www.google.com/maps?q=14.0125,-89.5597&z=15&output=embed"
+                  src="https://maps.google.com/maps?q=14.0125,-89.5597&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   class="w-full h-full border-0"
                   loading="lazy">
                 </iframe>
@@ -743,7 +746,15 @@
           <div id="cms-hero-editor" class="space-y-4"></div>
         </div>
 
-        <!-- TAB 3: NEWS & AGENDA -->
+        <!-- TAB 3: OFERTA EDUCATIVA (FORMACIÓN INTEGRAL EN CADA ETAPA) -->
+        <div id="cms-view-levels" class="cms-view hidden space-y-5">
+          <div class="bg-cai-light border border-cai-blue/20 rounded-2xl p-4 text-xs text-cai-navy leading-relaxed">
+            <strong>Formación Integral en Cada Etapa:</strong> Personaliza la fotografía, textos, puntos destacados y requisitos de <strong>Parvularia</strong>, <strong>Educación Básica</strong> y <strong>Bachillerato General</strong>.
+          </div>
+          <div id="cms-levels-editor" class="space-y-6"></div>
+        </div>
+
+        <!-- TAB 4: NEWS & AGENDA -->
         <div id="cms-view-news" class="cms-view hidden space-y-6">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -766,7 +777,7 @@
           </div>
         </div>
 
-        <!-- TAB 4: FIREBASE RESERVAS NUEVO INGRESO 2027 -->
+        <!-- TAB 5: FIREBASE RESERVAS NUEVO INGRESO 2027 -->
         <div id="cms-view-leads" class="cms-view hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -782,7 +793,7 @@
           </div>
         </div>
 
-        <!-- TAB 5: ADMIN CREDENTIALS -->
+        <!-- TAB 6: ADMIN CREDENTIALS -->
         <div id="cms-view-security" class="cms-view hidden space-y-4">
           <h4 class="font-display font-bold text-sm text-cai-navy">Credenciales de Acceso al Panel</h4>
           <div class="grid sm:grid-cols-2 gap-4">
@@ -908,10 +919,55 @@
 
   <script>
     // ==========================================
-    // 1. DEFAULT SITE DATA
+    // 1. DEFAULT SITE DATA & ACADEMIC LEVELS
     // ==========================================
     const REGISTRO_ACADEMICO_WA = "50379684174";
     const COLECTURIA_WA = "50363114444";
+
+    const DEFAULT_LEVELS_INFO = {
+      parvularia: {
+        badge: "Nivel Inicial · 4, 5 y 6 años",
+        title: "Educación Parvularia",
+        description: "Despertamos la curiosidad, motricidad, lenguaje y valores cristianos en un entorno cálido, seguro y estimulante donde los niños aprenden jugando y socializando.",
+        highlights: [
+          "Parvularia 4, 5 y 6 años (Preparatoria)",
+          "Desarrollo socioemocional, psicomotriz y aprestamiento",
+          "Iniciación a la lectoescritura, lógica matemática e inglés básico",
+          "Aulas seguras y atención personalizada por sección"
+        ],
+        requirements: "Partida de nacimiento original, copia de DUI de padres/encargado, tarjeta de vacunas y 2 fotografías tamaño cédula.",
+        icon: "fa-shapes",
+        image: ""
+      },
+      basica: {
+        badge: "1° a 9° Grado · I, II y III Ciclo",
+        title: "Educación Básica Integral",
+        description: "Consolidamos hábitos de estudio, pensamiento crítico, dominio tecnológico y principios éticos para formar estudiantes disciplinados y con alto rendimiento académico.",
+        highlights: [
+          "Primer Ciclo (1° a 3°), Segundo Ciclo (4° a 6°) y Tercer Ciclo (7° a 9°)",
+          "Refuerzo en Matemática, Lenguaje, Ciencias e Inglés",
+          "Educación cristiana, valores cívicos y actividades deportivas",
+          "Seguimiento continuo de calificaciones y comunicación con padres"
+        ],
+        requirements: "Certificado de notas del grado anterior, partida de nacimiento original, constancia de buena conducta y copia de DUI del responsable.",
+        icon: "fa-book-open",
+        image: ""
+      },
+      bachillerato: {
+        badge: "Educación Media · 1° y 2° Año",
+        title: "Bachillerato General",
+        description: "Preparamos a nuestros jóvenes para ingresar con éxito a la educación superior y afrontar los retos profesionales con liderazgo, ética y competencias digitales.",
+        highlights: [
+          "Plan oficial de Bachillerato General acreditado",
+          "Talleres extracurriculares de comunicación, radio y televisión",
+          "Orientación vocacional y preparación preuniversitaria",
+          "Formación en liderazgo juvenil y servicio comunitario"
+        ],
+        requirements: "Certificado de 9° Grado aprobado, partida de nacimiento original, solvencia de institución anterior y copia de DUI del encargado.",
+        icon: "fa-user-graduate",
+        image: ""
+      }
+    };
 
     const DEFAULT_SITE_DATA = {
       schoolName: "COLEGIO AMIGOS DE ISRAEL",
@@ -927,6 +983,7 @@
       wa2: COLECTURIA_WA,
       mission: "Formar estudiantes íntegros con sólidas competencias académicas, tecnológicas y espirituales, capaces de servir y transformar positivamente su comunidad.",
       vision: "Ser una institución educativa referente en el occidente de El Salvador por su innovación pedagógica, calidez humana y liderazgo cristiano.",
+      levels: JSON.parse(JSON.stringify(DEFAULT_LEVELS_INFO)),
       slides: [
         {
           badge: "Nuevo Ingreso · Año Lectivo 2027",
@@ -1004,50 +1061,9 @@
       ]
     };
 
-    const LEVELS_INFO = {
-      parvularia: {
-        badge: "Nivel Inicial · 4, 5 y 6 años",
-        title: "Educación Parvularia",
-        description: "Despertamos la curiosidad, motricidad, lenguaje y valores cristianos en un entorno cálido, seguro y estimulante donde los niños aprenden jugando y socializando.",
-        highlights: [
-          "Parvularia 4, 5 y 6 años (Preparatoria)",
-          "Desarrollo socioemocional, psicomotriz y aprestamiento",
-          "Iniciación a la lectoescritura, lógica matemática e inglés básico",
-          "Aulas seguras y atención personalizada por sección"
-        ],
-        requirements: "Partida de nacimiento original, copia de DUI de padres/encargado, tarjeta de vacunas y 2 fotografías tamaño cédula.",
-        icon: "fa-shapes"
-      },
-      basica: {
-        badge: "1° a 9° Grado · I, II y III Ciclo",
-        title: "Educación Básica Integral",
-        description: "Consolidamos hábitos de estudio, pensamiento crítico, dominio tecnológico y principios éticos para formar estudiantes disciplinados y con alto rendimiento académico.",
-        highlights: [
-          "Primer Ciclo (1° a 3°), Segundo Ciclo (4° a 6°) y Tercer Ciclo (7° a 9°)",
-          "Refuerzo en Matemática, Lenguaje, Ciencias e Inglés",
-          "Educación cristiana, valores cívicos y actividades deportivas",
-          "Seguimiento continuo de calificaciones y comunicación con padres"
-        ],
-        requirements: "Certificado de notas del grado anterior, partida de nacimiento original, constancia de buena conducta y copia de DUI del responsable.",
-        icon: "fa-book-open"
-      },
-      bachillerato: {
-        badge: "Educación Media · 1° y 2° Año",
-        title: "Bachillerato General",
-        description: "Preparamos a nuestros jóvenes para ingresar con éxito a la educación superior y afrontar los retos profesionales con liderazgo, ética y competencias digitales.",
-        highlights: [
-          "Plan oficial de Bachillerato General acreditado",
-          "Talleres extracurriculares de comunicación, radio y televisión",
-          "Orientación vocacional y preparación preuniversitaria",
-          "Formación en liderazgo juvenil y servicio comunitario"
-        ],
-        requirements: "Certificado de 9° Grado aprobado, partida de nacimiento original, solvencia de institución anterior y copia de DUI del encargado.",
-        icon: "fa-user-graduate"
-      }
-    };
-
     let siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
     let currentSlide = 0;
+    let currentLevelKey = 'parvularia';
 
     window.getLocalNextSequence = () => {
       const current = parseInt(localStorage.getItem('cai_reserva_seq_2027') || '0', 10);
@@ -1062,6 +1078,23 @@
       }
     }
 
+    function mergeLevels(remoteLevels) {
+      const merged = JSON.parse(JSON.stringify(DEFAULT_LEVELS_INFO));
+      if (!remoteLevels) return merged;
+      ['parvularia', 'basica', 'bachillerato'].forEach(key => {
+        if (remoteLevels[key]) {
+          merged[key] = {
+            ...merged[key],
+            ...remoteLevels[key],
+            highlights: Array.isArray(remoteLevels[key].highlights)
+              ? remoteLevels[key].highlights
+              : merged[key].highlights
+          };
+        }
+      });
+      return merged;
+    }
+
     // ==========================================
     // 2. LOAD DATA FROM LOCAL CACHE & FIREBASE DB
     // ==========================================
@@ -1071,6 +1104,7 @@
         try {
           const parsed = JSON.parse(cached);
           siteData = { ...DEFAULT_SITE_DATA, ...parsed };
+          siteData.levels = mergeLevels(parsed.levels);
           if (Array.isArray(parsed.services)) {
             siteData.services = parsed.services.filter(s => !/sistema de notas/i.test(s.title || ''));
           }
@@ -1084,7 +1118,13 @@
         if (window.subscribeSiteConfigFromDB) {
           clearInterval(waitDb);
           window.subscribeSiteConfigFromDB((remoteData) => {
-            siteData = { ...DEFAULT_SITE_DATA, ...remoteData, wa1: REGISTRO_ACADEMICO_WA, wa2: COLECTURIA_WA };
+            siteData = {
+              ...DEFAULT_SITE_DATA,
+              ...remoteData,
+              levels: mergeLevels(remoteData.levels),
+              wa1: REGISTRO_ACADEMICO_WA,
+              wa2: COLECTURIA_WA
+            };
             if (Array.isArray(siteData.services)) {
               siteData.services = siteData.services.filter(s => !/sistema de notas/i.test(s.title || ''));
             }
@@ -1096,8 +1136,24 @@
     }
 
     // ==========================================
-    // 3. RENDER UI SECTIONS
+    // 3. MAP NORMALIZATION & RENDER UI SECTIONS
     // ==========================================
+    function normalizeMapQuery(rawInput) {
+      const text = (rawInput || '').trim();
+      if (!text) return '14.0125,-89.5597';
+
+      const atMatch = text.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+      if (atMatch) return `${atMatch[1]},${atMatch[2]}`;
+
+      const dMatch = text.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      if (dMatch) return `${dMatch[1]},${dMatch[2]}`;
+
+      const coordMatch = text.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      if (coordMatch) return `${coordMatch[1]},${coordMatch[2]}`;
+
+      return /santa ana/i.test(text) ? text : `${text}, Santa Ana, El Salvador`;
+    }
+
     function formatPhoneDisplay(raw) {
       const digits = (raw || '').replace(/\D/g, '');
       if (digits.length === 11 && digits.startsWith('503')) {
@@ -1117,10 +1173,10 @@
       document.getElementById('ui-mission-text').textContent = siteData.mission;
       document.getElementById('ui-vision-text').textContent = siteData.vision;
 
-      const mapQuery = (siteData.mapQuery || '14.0125,-89.5597').trim();
+      const cleanMapQuery = normalizeMapQuery(siteData.mapQuery);
       const mapIframe = document.getElementById('ui-map-iframe');
       if (mapIframe) {
-        mapIframe.src = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
+        mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(cleanMapQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
       }
       const pinTitle = document.getElementById('ui-map-pin-title');
       const pinSub = document.getElementById('ui-map-pin-sub');
@@ -1179,6 +1235,7 @@
       renderHeroSlides();
       renderMetrics();
       renderServices();
+      selectLevel(currentLevelKey);
       renderAuthorities();
       renderNews();
       renderAgenda();
@@ -1370,6 +1427,7 @@
     function prevSlide() { goToSlide(currentSlide - 1); }
 
     function selectLevel(levelKey) {
+      currentLevelKey = levelKey;
       document.querySelectorAll('.level-tab').forEach(btn => {
         btn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-light text-cai-navy hover:bg-emerald-100';
       });
@@ -1378,10 +1436,30 @@
         activeBtn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-blue text-white shadow-md';
       }
 
-      const info = LEVELS_INFO[levelKey];
+      const levelsSource = siteData.levels || DEFAULT_LEVELS_INFO;
+      const info = levelsSource[levelKey] || DEFAULT_LEVELS_INFO[levelKey];
       const container = document.getElementById('level-detail-card');
-      container.innerHTML = `
-        <div class="grid lg:grid-cols-12">
+
+      const leftMediaBlock = info.image
+        ? `
+          <div class="lg:col-span-4 relative min-h-[280px] bg-cai-navy text-white flex flex-col justify-between overflow-hidden">
+            <img src="${info.image}" alt="${info.title}" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-cai-navy/95 via-cai-navy/45 to-cai-navy/25"></div>
+            <div class="relative z-10 p-8 flex flex-col justify-between h-full">
+              <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur text-white flex items-center justify-center text-xl">
+                <i class="fa-solid ${info.icon}"></i>
+              </div>
+              <div class="mt-24">
+                <span class="inline-block bg-white text-cai-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow">
+                  ${info.badge}
+                </span>
+                <h4 class="font-display font-extrabold text-xl mt-3">Año Lectivo 2027</h4>
+                <p class="text-xs text-emerald-100 mt-1">Nuevo ingreso abierto en Km 67 Calle Bypass, Santa Ana.</p>
+              </div>
+            </div>
+          </div>
+        `
+        : `
           <div class="lg:col-span-4 bg-gradient-to-br from-cai-navy to-cai-blue text-white p-8 flex flex-col justify-between">
             <div class="w-14 h-14 rounded-full bg-white/15 text-white flex items-center justify-center text-2xl">
               <i class="fa-solid ${info.icon}"></i>
@@ -1394,12 +1472,17 @@
               <p class="text-xs text-emerald-100 mt-1">Nuevo ingreso abierto en Km 67 Calle Bypass, Santa Ana.</p>
             </div>
           </div>
+        `;
+
+      container.innerHTML = `
+        <div class="grid lg:grid-cols-12">
+          ${leftMediaBlock}
           <div class="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between">
             <div>
               <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-cai-navy">${info.title}</h3>
               <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">${info.description}</p>
               <ul class="grid sm:grid-cols-2 gap-3 mt-6">
-                ${info.highlights.map(h => `
+                ${(info.highlights || []).map(h => `
                   <li class="flex items-start gap-2.5 text-sm text-slate-700">
                     <i class="fa-solid fa-circle-check text-cai-blue mt-1 shrink-0"></i>
                     <span>${h}</span>
@@ -1598,8 +1681,8 @@
       const qInput = document.getElementById('edit-map-query');
       const iframe = document.getElementById('admin-map-preview-iframe');
       if (!qInput || !iframe) return;
-      const val = qInput.value.trim() || '14.0125,-89.5597';
-      iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(val)}&z=15&output=embed`;
+      const cleanQuery = normalizeMapQuery(qInput.value);
+      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(cleanQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
     }
 
     function saveAdminCredentialsOnly() {
@@ -1638,10 +1721,11 @@
       });
     }
 
-    async function handleImageUploadToDB(event, targetType, index = 0) {
+    async function handleImageUploadToDB(event, targetType, indexOrKey = 0) {
       const file = event.target.files[0];
       if (!file) return;
 
+      collectFormDataIntoSiteData();
       showCmsStatus(`Procesando "${file.name}" para guardar en la base de datos...`);
       try {
         let dataUrl = '';
@@ -1650,13 +1734,17 @@
           siteData.logoUrl = dataUrl;
         } else if (targetType === 'authority') {
           dataUrl = await imageFileToDataUrl(file, 260, 0.78);
-          siteData.authorities[index].photo = dataUrl;
+          siteData.authorities[indexOrKey].photo = dataUrl;
         } else if (targetType === 'slide') {
           dataUrl = await imageFileToDataUrl(file, 1100, 0.72);
-          siteData.slides[index].image = dataUrl;
+          siteData.slides[indexOrKey].image = dataUrl;
+        } else if (targetType === 'level') {
+          dataUrl = await imageFileToDataUrl(file, 800, 0.75);
+          if (!siteData.levels) siteData.levels = mergeLevels(null);
+          siteData.levels[indexOrKey].image = dataUrl;
         } else if (targetType === 'news') {
           dataUrl = await imageFileToDataUrl(file, 800, 0.72);
-          siteData.news[index].image = dataUrl;
+          siteData.news[indexOrKey].image = dataUrl;
         }
 
         renderAll();
@@ -1674,11 +1762,13 @@
       }
     }
 
-    function clearImageField(targetType, index = 0) {
+    function clearImageField(targetType, indexOrKey = 0) {
+      collectFormDataIntoSiteData();
       if (targetType === 'logo') siteData.logoUrl = '';
-      else if (targetType === 'authority') siteData.authorities[index].photo = '';
-      else if (targetType === 'slide') siteData.slides[index].image = '';
-      else if (targetType === 'news') siteData.news[index].image = '';
+      else if (targetType === 'authority') siteData.authorities[indexOrKey].photo = '';
+      else if (targetType === 'slide') siteData.slides[indexOrKey].image = '';
+      else if (targetType === 'level' && siteData.levels && siteData.levels[indexOrKey]) siteData.levels[indexOrKey].image = '';
+      else if (targetType === 'news') siteData.news[indexOrKey].image = '';
       renderAll();
       populateCmsEditors();
       showCmsStatus('Imagen removida. Presiona "Guardar Todo en Base de Datos" para confirmar.');
@@ -1752,6 +1842,76 @@
         </div>
       `).join('');
 
+      const levelsData = siteData.levels || mergeLevels(null);
+      const levelKeys = [
+        { key: 'parvularia', label: 'Etapa 1: Educación Parvularia' },
+        { key: 'basica', label: 'Etapa 2: Educación Básica (1° a 9°)' },
+        { key: 'bachillerato', label: 'Etapa 3: Bachillerato General' }
+      ];
+
+      document.getElementById('cms-levels-editor').innerHTML = levelKeys.map(({ key, label }) => {
+        const lv = levelsData[key];
+        const highlights = lv.highlights || ['', '', '', ''];
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+              <span class="font-display text-xs font-extrabold text-cai-navy uppercase tracking-wider">${label}</span>
+              <span class="text-[11px] font-semibold ${lv.image ? 'text-cai-blue' : 'text-slate-400'}">
+                ${lv.image ? 'Fotografía guardada en base de datos' : 'Sin fotografía (usando tarjeta verde musgo)'}
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-3">
+                ${lv.image
+                  ? `<img src="${lv.image}" alt="${lv.title}" class="w-16 h-16 rounded-xl object-cover border border-slate-200" />`
+                  : `<div class="w-16 h-16 rounded-xl bg-cai-light text-cai-blue flex items-center justify-center text-xl"><i class="fa-solid ${lv.icon}"></i></div>`
+                }
+                <div class="text-xs text-slate-600">
+                  <strong class="text-cai-navy block">Fotografía de ${lv.title}</strong>
+                  <span>Se muestra en el panel lateral de esta etapa.</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                  <i class="fa-solid fa-camera mr-1"></i> Subir Foto a BD
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUploadToDB(event, 'level', '${key}')" />
+                </label>
+                ${lv.image ? `<button type="button" onclick="clearImageField('level', '${key}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2 rounded-xl text-xs font-bold">Quitar</button>` : ''}
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Título de la Etapa</label>
+                <input id="lvl-title-${key}" type="text" value="${lv.title}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Etiqueta de Grados / Edades</label>
+                <input id="lvl-badge-${key}" type="text" value="${lv.badge}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Descripción General</label>
+                <textarea id="lvl-desc-${key}" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${lv.description}</textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Puntos Destacados (4 viñetas)</label>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  <input id="lvl-hl-${key}-0" type="text" value="${highlights[0] || ''}" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Punto 1" />
+                  <input id="lvl-hl-${key}-1" type="text" value="${highlights[1] || ''}" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Punto 2" />
+                  <input id="lvl-hl-${key}-2" type="text" value="${highlights[2] || ''}" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Punto 3" />
+                  <input id="lvl-hl-${key}-3" type="text" value="${highlights[3] || ''}" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" placeholder="Punto 4" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Requisitos de Nuevo Ingreso 2027</label>
+                <textarea id="lvl-req-${key}" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${lv.requirements}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('cms-news-editor').innerHTML = siteData.news.map((n, idx) => `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex justify-between items-center">
@@ -1795,8 +1955,9 @@
     }
 
     function collectFormDataIntoSiteData() {
-      if (!document.getElementById('cms-view-general').classList.contains('hidden')) {
-        siteData.schoolName = document.getElementById('edit-school-name').value;
+      const schoolNameEl = document.getElementById('edit-school-name');
+      if (schoolNameEl) {
+        siteData.schoolName = schoolNameEl.value;
         siteData.schoolSub = document.getElementById('edit-school-sub').value;
         siteData.topbarBadge = document.getElementById('edit-topbar-badge').value;
         siteData.wa1 = REGISTRO_ACADEMICO_WA;
@@ -1818,38 +1979,49 @@
         });
       }
 
-      if (!document.getElementById('cms-view-hero').classList.contains('hidden')) {
-        siteData.slides.forEach((s, idx) => {
-          const badgeEl = document.getElementById(`slide-badge-${idx}`);
-          if (badgeEl) {
-            s.badge = badgeEl.value;
-            s.title = document.getElementById(`slide-title-${idx}`).value;
-            s.subtitle = document.getElementById(`slide-sub-${idx}`).value;
-          }
-        });
-      }
+      siteData.slides.forEach((s, idx) => {
+        const badgeEl = document.getElementById(`slide-badge-${idx}`);
+        if (badgeEl) {
+          s.badge = badgeEl.value;
+          s.title = document.getElementById(`slide-title-${idx}`).value;
+          s.subtitle = document.getElementById(`slide-sub-${idx}`).value;
+        }
+      });
 
-      if (!document.getElementById('cms-view-news').classList.contains('hidden')) {
-        siteData.news.forEach((n, idx) => {
-          const tagEl = document.getElementById(`news-tag-${idx}`);
-          if (tagEl) {
-            n.tag = tagEl.value;
-            n.date = document.getElementById(`news-date-${idx}`).value;
-            n.title = document.getElementById(`news-title-${idx}`).value;
-            n.excerpt = document.getElementById(`news-excerpt-${idx}`).value;
-            n.fullText = document.getElementById(`news-full-${idx}`).value;
-          }
-        });
-        siteData.agenda.forEach((ag, idx) => {
-          const dayEl = document.getElementById(`ag-day-${idx}`);
-          if (dayEl) {
-            ag.day = dayEl.value;
-            ag.category = document.getElementById(`ag-cat-${idx}`).value;
-            ag.title = document.getElementById(`ag-title-${idx}`).value;
-            ag.detail = document.getElementById(`ag-detail-${idx}`).value;
-          }
-        });
-      }
+      if (!siteData.levels) siteData.levels = mergeLevels(null);
+      ['parvularia', 'basica', 'bachillerato'].forEach(key => {
+        const titleEl = document.getElementById(`lvl-title-${key}`);
+        if (titleEl) {
+          siteData.levels[key].title = titleEl.value;
+          siteData.levels[key].badge = document.getElementById(`lvl-badge-${key}`).value;
+          siteData.levels[key].description = document.getElementById(`lvl-desc-${key}`).value;
+          siteData.levels[key].requirements = document.getElementById(`lvl-req-${key}`).value;
+          siteData.levels[key].highlights = [0, 1, 2, 3]
+            .map(i => document.getElementById(`lvl-hl-${key}-${i}`).value.trim())
+            .filter(Boolean);
+        }
+      });
+
+      siteData.news.forEach((n, idx) => {
+        const tagEl = document.getElementById(`news-tag-${idx}`);
+        if (tagEl) {
+          n.tag = tagEl.value;
+          n.date = document.getElementById(`news-date-${idx}`).value;
+          n.title = document.getElementById(`news-title-${idx}`).value;
+          n.excerpt = document.getElementById(`news-excerpt-${idx}`).value;
+          n.fullText = document.getElementById(`news-full-${idx}`).value;
+        }
+      });
+
+      siteData.agenda.forEach((ag, idx) => {
+        const dayEl = document.getElementById(`ag-day-${idx}`);
+        if (dayEl) {
+          ag.day = dayEl.value;
+          ag.category = document.getElementById(`ag-cat-${idx}`).value;
+          ag.title = document.getElementById(`ag-title-${idx}`).value;
+          ag.detail = document.getElementById(`ag-detail-${idx}`).value;
+        }
+      });
     }
 
     function addHeroSlide() {
@@ -1923,7 +2095,7 @@
         localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
         if (window.saveSiteConfigToDB) {
           await window.saveSiteConfigToDB(siteData);
-          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios, mapa e imágenes ya están en vivo.');
+          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios, etapas educativas, mapa e imágenes ya están en vivo.');
         } else {
           showCmsStatus('Guardado en caché local. Verifica la conexión a Firebase.');
         }
