@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Amigos de Israel | Santa Ana, El Salvador - Año Lectivo 2027</title>
+    <meta name="description" content="Colegio Amigos de Israel (CAI) en Santa Ana, El Salvador. Educación cristiana de excelencia: Parvularia, Educación Básica y Bachillerato General. Matrícula abierta 2027.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 for crisp academic & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cai: {
+                            navy: '#061A40',      /* Azul marino profundo institucional */
+                            blue: '#0047AB',      /* Azul eléctrico principal estilo UDB */
+                            royal: '#0A58CA',     /* Azul interactivo */
+                            sky: '#EBF3FF',       /* Fondo celeste muy suave */
+                            gold: '#F59E0B',      /* Dorado institucional */
+                            amber: '#FBBF24',     /* Acento amarillo brillante */
+                            dark: '#0F172A',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(6, 26, 64, 0.08)',
+                        'card': '0 4px 20px -2px rgba(6, 26, 64, 0.06)',
+                        'glow': '0 0 25px rgba(245, 158, 11, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cai-blue selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. TOP BAR UTILITARIA (ESTILO UDB)
+    ====================================================================== -->
+    <div class="bg-cai-navy text-white text-xs sm:text-sm border-b border-white/10 relative z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+            <!-- Contact Info & Location Pill -->
+            <div class="flex items-center space-x-4">
+                <a href="tel:+50379684174" class="flex items-center gap-1.5 hover:text-cai-amber transition-colors font-medium">
+                    <i class="fa-solid fa-phone text-cai-amber text-xs"></i>
+                    <span>(+503) 7968-4174</span>
+                </a>
+                <span class="hidden md:inline text-white/30">|</span>
+                <span class="hidden md:flex items-center gap-1.5 text-slate-300">
+                    <i class="fa-solid fa-location-dot text-cai-amber text-xs"></i>
+                    <span>Km 67 Calle Bypass, Santa Ana</span>
+                </span>
+            </div>
+
+            <!-- Quick Links Top Bar -->
+            <nav aria-label="Accesos rápidos superiores" class="flex items-center space-x-3 sm:space-x-5 font-medium">
+                <button onclick="openAdmissionModal()" class="bg-cai-gold hover:bg-cai-amber text-cai-navy font-bold px-2.5 py-1 rounded text-xs transition-all shadow-sm flex items-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Nuevo Ingreso 2027</span>
+                </button>
+                <a href="#servicios" class="hover:text-cai-amber transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-laptop-file text-cai-amber"></i>
+                    <span class="hidden sm:inline">Portal CAI</span>
+                </a>
+                <a href="#noticias" class="hidden lg:inline hover:text-cai-amber transition-colors">Noticias</a>
+                <a href="#agenda" class="hidden lg:inline hover:text-cai-amber transition-colors">Agenda</a>
+                <a href="#contacto" class="hover:text-cai-amber transition-colors">Contacto</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. NAVEGACIÓN PRINCIPAL FIJA CON MENÚS DESPLEGABLES
+    ====================================================================== -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand / Escudo CAI -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-cai-navy to-cai-blue p-1 shadow-md group-hover:scale-105 transition-transform">
+                        <img 
+                            src="https://i.ibb.co/v4P7Z8K/logo-cai.png" 
+                            alt="Escudo Colegio Amigos de Israel" 
+                            class="w-full h-full object-contain rounded-lg bg-white p-0.5"
+                            onerror="this.style.display='none'; document.getElementById('fallback-shield').classList.remove('hidden');"
+                        >
+                        <!-- Fallback SVG Elegante del Escudo CAI -->
+                        <svg id="fallback-shield" class="hidden w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 6L14 20V48C14 71.5 29.4 92.8 50 98C70.6 92.8 86 71.5 86 48V20L50 6Z" fill="#061A40" stroke="#F59E0B" stroke-width="4"/>
+                            <path d="M50 14L22 25V47C22 66.2 34 83.6 50 88.5C66 83.6 78 66.2 78 47V25L50 14Z" fill="#0047AB"/>
+                            <!-- Libro abierto y antorcha/cruz estilizada -->
+                            <path d="M50 24V52M38 36H62" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M30 62C37 59 44 60 50 64C56 60 63 59 70 62V72C63 69 56 70 50 74C44 70 37 69 30 72V62Z" fill="#FFFFFF"/>
+                            <text x="50" y="83" text-anchor="middle" fill="#FBBF24" font-family="Arial, sans-serif" font-weight="bold" font-size="11">C.A.I.</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold tracking-wider uppercase text-cai-blue">Institución Educativa Cristiana</span>
+                        <span class="font-display font-extrabold text-base sm:text-xl text-cai-navy leading-tight">Colegio Amigos de Israel</span>
+                        <span class="text-[11px] text-slate-500 font-medium hidden sm:block">Santa Ana, El Salvador • Excelencia y Valores</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+                    
+                    <!-- Dropdown: Institucional -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-sky/70 flex items-center gap-1.5 transition-colors">
+                            <span>Institucional</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+                            <a href="#institucional" onclick="selectInstTab('historia')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-cai-blue/10 text-cai-blue flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-landmark"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Nuestra Historia</p>
+                                    <p class="text-xs text-slate-500">+35 años de trayectoria educativa</p>
+                                </div>
+                            </a>
+                            <a href="#institucional" onclick="selectInstTab('mision')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-compass"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Misión, Visión y Valores</p>
+                                    <p class="text-xs text-slate-500">Principios cristianos y excelencia</p>
+                                </div>
+                            </a>
+                            <a href="#autoridades" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-user-tie"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Autoridades CAI</p>
+                                    <p class="text-xs text-slate-500">Dirección General y Académica</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Oferta Educativa -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-sky/70 flex items-center gap-1.5 transition-colors">
+                            <span>Oferta Educativa</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+                            <a href="#oferta" onclick="switchAcademicTab('parvularia')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-shapes"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Educación Parvularia</p>
+                                    <p class="text-xs text-slate-500">Kínder 4, Kínder 5 y Preparatoria (6 años)</p>
+                                </div>
+                            </a>
+                            <a href="#oferta" onclick="switchAcademicTab('basica')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-cai-blue/15 text-cai-blue flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-book-open-reader"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Educación Básica</p>
+                                    <p class="text-xs text-slate-500">I, II y III Ciclo (1.º a 9.º Grado)</p>
+                                </div>
+                            </a>
+                            <a href="#oferta" onclick="switchAcademicTab('bachillerato')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-user-graduate"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Bachillerato General</p>
+                                    <p class="text-xs text-slate-500">Modalidad 2 años con énfasis tecnológico</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Vida Estudiantil -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-sky/70 flex items-center gap-1.5 transition-colors">
+                            <span>Vida Estudiantil</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+                            <a href="#noticias" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-tower-broadcast"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Talleres de Radio y TV</p>
+                                    <p class="text-xs text-slate-500">Producción audiovisual y locución</p>
+                                </div>
+                            </a>
+                            <a href="#noticias" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-futbol"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Deportes y Recreación</p>
+                                    <p class="text-xs text-slate-500">Torneos intramuros y disciplina física</p>
+                                </div>
+                            </a>
+                            <a href="#noticias" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-palette"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Arte, Música y Cultura</p>
+                                    <p class="text-xs text-slate-500">Expresión artística y actos cívicos</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Admisiones 2027 -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-sky/70 flex items-center gap-1.5 transition-colors">
+                            <span>Admisiones 2027</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute right-0 mt-1 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2 z-50">
+                            <a href="#admisiones" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cai-sky/60 transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-cai-blue/15 text-cai-blue flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-list-check"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Requisitos de Ingreso</p>
+                                    <p class="text-xs text-slate-500">Documentación por nivel educativo</p>
+                                </div>
+                            </a>
+                            <button onclick="openAdmissionModal()" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-amber-50 transition-colors cursor-pointer">
+                                <div class="w-8 h-8 rounded-lg bg-cai-gold/20 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-file-signature"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold text-cai-navy">Pre-Inscripción en Línea</p>
+                                    <p class="text-xs text-slate-500">Reserva tu cupo Año Lectivo 2027</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary CTA Button -->
+                    <button onclick="openAdmissionModal()" class="ml-2 bg-cai-blue hover:bg-cai-navy text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer">
+                        <span>Inscríbete 2027</span>
+                        <i class="fa-solid fa-arrow-right text-xs text-cai-amber"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú de navegación" class="lg:hidden p-2.5 rounded-xl text-cai-navy hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <div class="space-y-1">
+                <p class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">Institucional</p>
+                <a href="#institucional" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Historia, Misión y Visión</a>
+                <a href="#autoridades" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Autoridades CAI</a>
+            </div>
+            <div class="space-y-1 border-t border-slate-100 pt-2">
+                <p class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">Oferta Educativa</p>
+                <a href="#oferta" onclick="switchAcademicTab('parvularia'); closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Parvularia (Kínder 4, 5 y 6)</a>
+                <a href="#oferta" onclick="switchAcademicTab('basica'); closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Educación Básica (1.º a 9.º)</a>
+                <a href="#oferta" onclick="switchAcademicTab('bachillerato'); closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Bachillerato General (2 años)</a>
+            </div>
+            <div class="space-y-1 border-t border-slate-100 pt-2">
+                <p class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">Comunidad y Admisiones</p>
+                <a href="#noticias" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Vida Estudiantil y Talleres</a>
+                <a href="#admisiones" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Requisitos Admisiones 2027</a>
+                <a href="#contacto" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-cai-sky hover:text-cai-blue">Ubicación y Contacto</a>
+            </div>
+            <div class="pt-2">
+                <button onclick="openAdmissionModal(); closeMobileMenu()" class="w-full bg-cai-blue text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-signature text-cai-amber"></i>
+                    <span>Pre-Inscripción Año Lectivo 2027</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. CARRUSEL HERO PRINCIPAL INTERACTIVO (ESTILO UDB)
+    ====================================================================== -->
+    <section aria-label="Destacados Institucionales 2027" class="relative bg-cai-navy text-white overflow-hidden">
+        <!-- Slides Container -->
+        <div id="hero-carousel" class="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center">
+            
+            <!-- SLIDE 1: Matrícula Abierta 2027 -->
+            <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10 flex items-center" data-slide="0">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Estudiantes en ambiente académico" 
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+                     onerror="this.src='https://placehold.co/1920x800/061A40/FFFFFF?text=Colegio+Amigos+de+Israel+2027'">
+                <div class="absolute inset-0 bg-gradient-to-r from-cai-navy via-cai-navy/90 to-cai-blue/50"></div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="max-w-2xl space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-cai-gold/20 border border-cai-gold/40 text-cai-amber px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase">
+                            <span class="w-2 h-2 rounded-full bg-cai-amber animate-ping"></span>
+                            <span>Proceso de Admisión Abierto • Año Lectivo 2027</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+                            Matrícula Abierta 2027: <span class="text-cai-amber">Formando generaciones</span> con valores y excelencia
+                        </h1>
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
+                            En el Colegio Amigos de Israel impulsamos el desarrollo académico, espiritual y tecnológico de tus hijos en un entorno seguro en Santa Ana.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button onclick="openAdmissionModal()" class="bg-cai-gold hover:bg-cai-amber text-cai-navy font-extrabold px-7 py-3.5 rounded-xl shadow-glow transition-all transform hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer">
+                                <span>Reservar Cupo 2027</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <a href="#oferta" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2">
+                                <span>Explorar Oferta Educativa</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Oferta Académica Integral -->
+            <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 flex items-center" data-slide="1">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Aulas y aprendizaje integral" 
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+                     onerror="this.src='https://placehold.co/1920x800/0047AB/FFFFFF?text=Oferta+Academica+CAI'">
+                <div class="absolute inset-0 bg-gradient-to-r from-cai-navy via-cai-navy/90 to-cai-blue/50"></div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="max-w-2xl space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-sky-400/20 border border-sky-400/40 text-sky-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Continuidad Educativa Completa</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+                            Oferta Académica Integral: <span class="text-cai-amber">Parvularia, Básica</span> y Bachillerato
+                        </h2>
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
+                            Acompañamos cada etapa de crecimiento desde Kínder 4 hasta Bachillerato General, fortaleciendo competencias científicas, lingüísticas y principios cristianos.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#oferta" class="bg-cai-blue hover:bg-cai-royal text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2.5">
+                                <span>Ver Planes de Estudio</span>
+                                <i class="fa-solid fa-book-open"></i>
+                            </a>
+                            <a href="#admisiones" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
+                                <span>Requisitos de Ingreso</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Innovación y Talento (Radio y TV) -->
+            <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0 flex items-center" data-slide="2">
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Taller de Radio y Televisión CAI" 
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+                     onerror="this.src='https://placehold.co/1920x800/061A40/FBBF24?text=Talleres+Radio+y+TV+CAI'">
+                <div class="absolute inset-0 bg-gradient-to-r from-cai-navy via-cai-navy/90 to-purple-900/50"></div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="max-w-2xl space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/40 text-cai-amber px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            <span>Formación Práctica y Creativa</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+                            Innovación y Talento: <span class="text-cai-amber">Talleres de Radio, Televisión</span> y Tecnología
+                        </h2>
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
+                            Potenciamos las habilidades comunicativas, expresión oral, producción audiovisual y liderazgo juvenil mediante proyectos reales dentro de nuestra institución.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#noticias" class="bg-cai-gold hover:bg-cai-amber text-cai-navy font-extrabold px-7 py-3.5 rounded-xl shadow-glow transition-all flex items-center gap-2.5">
+                                <span>Conocer Vida Estudiantil</span>
+                                <i class="fa-solid fa-play"></i>
+                            </a>
+                            <button onclick="openAdmissionModal()" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition-all cursor-pointer">
+                                <span>Solicitar Información</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Carousel Controls (Arrows & Indicators) -->
+        <button id="prev-slide" aria-label="Diapositiva anterior" class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-cai-gold hover:text-cai-navy backdrop-blur-md border border-white/20 items-center justify-center text-white transition-all cursor-pointer">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="next-slide" aria-label="Siguiente diapositiva" class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-cai-gold hover:text-cai-navy backdrop-blur-md border border-white/20 items-center justify-center text-white transition-all cursor-pointer">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Slide Dots -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+            <button class="hero-dot w-8 h-2.5 rounded-full bg-cai-amber transition-all cursor-pointer" data-index="0" aria-label="Ir a diapositiva 1"></button>
+            <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer" data-index="1" aria-label="Ir a diapositiva 2"></button>
+            <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer" data-index="2" aria-label="Ir a diapositiva 3"></button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. BARRA DE INDICADORES / CIFRAS CLAVE (ESTILO UDB)
+    ====================================================================== -->
+    <section aria-label="Indicadores Institucionales" class="bg-cai-blue text-white relative z-20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                
+                <div class="flex items-center gap-4 pt-2 sm:pt-0 sm:pl-4 first:pl-0">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-cai-amber text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">+35 Años</p>
+                        <p class="text-xs sm:text-sm text-sky-100 font-medium">Formando líderes íntegros en Santa Ana</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 pt-4 sm:pt-0 sm:pl-6">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-cai-amber text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">3 Niveles</p>
+                        <p class="text-xs sm:text-sm text-sky-100 font-medium">Parvularia, Básica y Bachillerato</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 pt-4 lg:pt-0 sm:pl-4 lg:pl-6">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-cai-amber text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-hands-holding-heart"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">100% Valores</p>
+                        <p class="text-xs sm:text-sm text-sky-100 font-medium">Formación fundamentada en principios cristianos</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 pt-4 lg:pt-0 sm:pl-6">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-cai-amber text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">Fácil Acceso</p>
+                        <p class="text-xs sm:text-sm text-sky-100 font-medium">Km 67 Calle Bypass • Ruta de buses 51F</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SERVICIOS DIGITALES Y ACCESOS RÁPIDOS (ESTILO UDB)
+    ====================================================================== -->
+    <section id="servicios" class="py-14 sm:py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-cai-sky px-3 py-1 rounded-full">Comunidad Conectada</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy mt-2">Servicios Digitales CAI</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">Accede de forma rápida y segura a las herramientas académicas, administrativas y de información para padres y estudiantes.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+                
+                <!-- Card 1: Sistema de Notas CAI -->
+                <button onclick="openServiceInfo('Sistema de Notas y Expedientes CAI', 'Consulta de calificaciones por período, control de asistencia y estado académico en línea para padres de familia y estudiantes activos del Colegio Amigos de Israel.', 'Ingresar al Portal Académico', '#contacto')" 
+                        class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3 cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-cai-sky group-hover:bg-cai-blue text-cai-blue group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Sistema de Notas CAI</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Expediente en línea</span>
+                </button>
+
+                <!-- Card 2: Admisiones 2027 -->
+                <button onclick="openAdmissionModal()" 
+                        class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3 cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-cai-gold text-amber-600 group-hover:text-cai-navy flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Admisiones 2027</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Pre-inscripción web</span>
+                </button>
+
+                <!-- Card 3: Calendario Escolar -->
+                <a href="#agenda" 
+                   class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 group-hover:bg-emerald-500 text-emerald-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Calendario Escolar</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Fechas clave 2027</span>
+                </a>
+
+                <!-- Card 4: Talleres Multimedia -->
+                <a href="#noticias" 
+                   class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-50 group-hover:bg-purple-600 text-purple-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Talleres Multimedia</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Radio y Televisión</span>
+                </a>
+
+                <!-- Card 5: Reglamento Estudiantil -->
+                <button onclick="openServiceInfo('Manual de Convivencia y Reglamento Estudiantil', 'Normativa institucional basada en el respeto mutuo, presentación personal, puntualidad, uso responsable de la tecnología y valores cristianos que garantizan un ambiente armónico de aprendizaje.', 'Solicitar Copia Digital', '#contacto')" 
+                        class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3 cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-50 group-hover:bg-rose-600 text-rose-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Reglamento CAI</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Convivencia y ética</span>
+                </button>
+
+                <!-- Card 6: Ubicación y Ruta 51F -->
+                <a href="#ubicacion" 
+                   class="group bg-white hover:bg-cai-navy p-5 rounded-2xl shadow-card hover:shadow-xl border border-slate-100 transition-all duration-300 text-center flex flex-col items-center justify-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-cai-navy group-hover:text-white transition-colors">Ubicación y Ruta 51F</h3>
+                    <span class="text-[11px] text-slate-500 group-hover:text-sky-200">Km 67 Calle Bypass</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. IDENTIDAD INSTITUCIONAL Y AUTORIDADES
+    ====================================================================== -->
+    <section id="institucional" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Institutional Tabs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-cai-sky px-3 py-1 rounded-full">Identidad CAI</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cai-navy mt-3">Comprometidos con la educación integral de Santa Ana</h2>
+                    </div>
+
+                    <!-- Interactive Institutional Sub-tabs -->
+                    <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                        <button onclick="selectInstTab('historia')" id="inst-btn-historia" class="inst-tab-btn px-4 py-2 rounded-lg text-sm font-bold bg-cai-blue text-white transition-all cursor-pointer">
+                            Nuestra Historia
+                        </button>
+                        <button onclick="selectInstTab('mision')" id="inst-btn-mision" class="inst-tab-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                            Misión y Visión
+                        </button>
+                        <button onclick="selectInstTab('valores')" id="inst-btn-valores" class="inst-tab-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                            Valores Cristianos
+                        </button>
+                    </div>
+
+                    <!-- Tab Content: Historia -->
+                    <div id="inst-panel-historia" class="inst-panel space-y-4 text-slate-600 leading-relaxed">
+                        <p>
+                            El <strong>Colegio Amigos de Israel</strong> nació con el propósito visionario de brindar a las familias santanecas una alternativa educativa que integrara la más alta exigencia académica con principios bíblicos sólidos y formación del carácter.
+                        </p>
+                        <p>
+                            A lo largo de más de tres décadas, nuestras aulas en el Km 67 Calle Bypass han sido el segundo hogar de miles de niños y jóvenes que hoy se desempeñan como profesionales íntegros, emprendedores y ciudadanos ejemplares en El Salvador y el mundo.
+                        </p>
+                    </div>
+
+                    <!-- Tab Content: Misión y Visión -->
+                    <div id="inst-panel-mision" class="inst-panel hidden space-y-4">
+                        <div class="bg-cai-sky/60 p-5 rounded-2xl border border-cai-blue/15">
+                            <h3 class="font-bold text-cai-navy flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-bullseye text-cai-blue"></i> Misión Institucional
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Formar integralmente a niños y jóvenes en las áreas intelectual, espiritual, social y tecnológica, fundamentados en valores cristianos y excelencia académica para transformar positivamente su entorno.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/80 p-5 rounded-2xl border border-amber-200/70">
+                            <h3 class="font-bold text-cai-navy flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-eye text-amber-600"></i> Visión Institucional
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Ser una institución educativa líder en la zona occidental de El Salvador, reconocida por su innovación pedagógica, calidad humana, infraestructura moderna y formación de generaciones con propósito.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Valores -->
+                    <div id="inst-panel-valores" class="inst-panel hidden grid sm:grid-cols-2 gap-3.5">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                            <i class="fa-solid fa-heart text-cai-blue mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-cai-navy">Fe y Principios Cristianos</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Amor a Dios y al prójimo como base de la convivencia diaria.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                            <i class="fa-solid fa-medal text-amber-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-cai-navy">Excelencia y Disciplina</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Esfuerzo constante y superación académica en cada nivel.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                            <i class="fa-solid fa-handshake text-emerald-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-cai-navy">Integridad y Respeto</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Honestidad, empatía y responsabilidad ciudadana.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-purple-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-cai-navy">Innovación Educativa</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Adaptación tecnológica y desarrollo de talentos creativos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Autoridades CAI Card -->
+                <div id="autoridades" class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-cai-navy to-cai-blue rounded-3xl p-7 sm:p-8 text-white shadow-soft relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/5"></div>
+                        <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-cai-gold/10"></div>
+
+                        <div class="relative z-10 space-y-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-cai-amber">Liderazgo Institucional</span>
+                                <h3 class="font-display font-extrabold text-2xl mt-1">Autoridades del Colegio</h3>
+                                <p class="text-xs text-sky-200 mt-1">Dirección pastoral y académica comprometida con cada familia.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Autoridad 1 -->
+                                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-cai-gold text-cai-navy font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                                        RB
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-cai-amber">Director General / Representante Legal</span>
+                                        <h4 class="font-bold text-base sm:text-lg text-white">Pastor Roger Barahona</h4>
+                                        <p class="text-xs text-sky-100">Visión institucional y formación espiritual</p>
+                                    </div>
+                                </div>
+
+                                <!-- Autoridad 2 -->
+                                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-white text-cai-navy font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                                        RL
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-cai-amber">Directora Académica</span>
+                                        <h4 class="font-bold text-base sm:text-lg text-white">Licda. Rhina Elena Linares de Barahona</h4>
+                                        <p class="text-xs text-sky-100">Gestión pedagógica y calidad educativa</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-sky-200">
+                                <span><i class="fa-solid fa-clock text-cai-amber mr-1.5"></i> Atención: Lun - Vie 7:00 a.m. - 3:30 p.m.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. OFERTA ACADÉMICA DETALLADA CON PESTAÑAS INTERACTIVAS
+    ====================================================================== -->
+    <section id="oferta" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-cai-sky px-3.5 py-1.5 rounded-full">Formación por Niveles</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cai-navy mt-3">Nuestra Oferta Educativa 2027</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Programas acreditados por el Ministerio de Educación (MINEDUCYT), enriquecidos con talleres extracurriculares, tecnología y formación cristiana.
+                </p>
+            </div>
+
+            <!-- Interactive Level Selector Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchAcademicTab('parvularia')" id="tab-btn-parvularia" class="acad-tab-btn px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 bg-cai-blue text-white shadow-md transition-all cursor-pointer">
+                    <i class="fa-solid fa-shapes"></i>
+                    <span>Educación Parvularia</span>
+                </button>
+                <button onclick="switchAcademicTab('basica')" id="tab-btn-basica" class="acad-tab-btn px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 hover:bg-cai-sky border border-slate-200 transition-all cursor-pointer">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span>Educación Básica (1.º a 9.º)</span>
+                </button>
+                <button onclick="switchAcademicTab('bachillerato')" id="tab-btn-bachillerato" class="acad-tab-btn px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 hover:bg-cai-sky border border-slate-200 transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Bachillerato General</span>
+                </button>
+            </div>
+
+            <!-- PANEL 1: PARVULARIA -->
+            <div id="tab-panel-parvularia" class="acad-panel bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" 
+                             alt="Niños en Educación Parvularia CAI" 
+                             class="w-full h-full object-cover opacity-85"
+                             onerror="this.src='https://placehold.co/800x600/0047AB/FFFFFF?text=Parvularia+CAI'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cai-navy/90 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="bg-cai-gold text-cai-navy text-xs font-extrabold px-3 py-1 rounded-full uppercase">Primera Infancia</span>
+                                <p class="font-display font-bold text-xl mt-2">Kínder 4, Kínder 5 y Preparatoria (6 años)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy">Educación Parvularia</h3>
+                            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                                Despertamos la curiosidad, creatividad y amor por el aprendizaje en un ambiente cálido, seguro y estimulante. Desarrollamos la motricidad fina y gruesa, iniciación a la lectoescritura, pensamiento lógico-matemático y valores cristianos desde temprana edad.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Niveles Disponibles</h4>
+                                <p class="text-xs text-slate-600 mt-1">Kínder 4 años, Kínder 5 años y Preparatoria (6 años).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Áreas de Desarrollo</h4>
+                                <p class="text-xs text-slate-600 mt-1">Expresión artística, inglés básico, juegos lúdicos y educación bíblica.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-500">
+                                <span class="font-bold text-cai-navy block">Turno Matutino</span>
+                                Atención personalizada por docentes especializados
+                            </div>
+                            <button onclick="openAdmissionModal('Parvularia (Kínder 4 a 6)')" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                                <span>Solicitar Info de Parvularia</span>
+                                <i class="fa-solid fa-arrow-right text-cai-amber"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: EDUCACIÓN BÁSICA -->
+            <div id="tab-panel-basica" class="acad-panel hidden bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" 
+                             alt="Estudiantes de Educación Básica CAI" 
+                             class="w-full h-full object-cover opacity-85"
+                             onerror="this.src='https://placehold.co/800x600/061A40/FFFFFF?text=Educacion+Basica+CAI'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cai-navy/90 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="bg-cai-gold text-cai-navy text-xs font-extrabold px-3 py-1 rounded-full uppercase">I, II y III Ciclo</span>
+                                <p class="font-display font-bold text-xl mt-2">De 1.º a 9.º Grado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy">Educación Básica (1.º a 9.º Grado)</h3>
+                            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                                Consolidamos bases académicas sólidas en Lenguaje, Matemática, Ciencias Naturales, Estudios Sociales e Inglés, integrando herramientas informáticas, comprensión lectora y hábitos de estudio disciplinados.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Ciclos Formativos</h4>
+                                <p class="text-xs text-slate-600 mt-1">I Ciclo (1.º-3.º), II Ciclo (4.º-6.º) y III Ciclo (7.º-9.º grado).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Formación Complementaria</h4>
+                                <p class="text-xs text-slate-600 mt-1">Ferias científicas, clubes deportivos, informática y educación cristiana.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-500">
+                                <span class="font-bold text-cai-navy block">Acompañamiento Continuo</span>
+                                Seguimiento académico y orientación familiar
+                            </div>
+                            <button onclick="openAdmissionModal('Educación Básica (1° a 9° grado)')" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                                <span>Solicitar Info de Básica</span>
+                                <i class="fa-solid fa-arrow-right text-cai-amber"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: BACHILLERATO GENERAL -->
+            <div id="tab-panel-bachillerato" class="acad-panel hidden bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" 
+                             alt="Jóvenes de Bachillerato General CAI" 
+                             class="w-full h-full object-cover opacity-85"
+                             onerror="this.src='https://placehold.co/800x600/0047AB/FBBF24?text=Bachillerato+General+CAI'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cai-navy/90 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="bg-cai-gold text-cai-navy text-xs font-extrabold px-3 py-1 rounded-full uppercase">Educación Media</span>
+                                <p class="font-display font-bold text-xl mt-2">Bachillerato General (2 Años)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy">Bachillerato General</h3>
+                            <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+                                Preparamos a nuestros jóvenes para el éxito en la educación superior y los retos profesionales del siglo XXI. Fomentamos el pensamiento crítico, liderazgo ético, competencias digitales y comunicación efectiva.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Duración y Enfoque</h4>
+                                <p class="text-xs text-slate-600 mt-1">1.º y 2.º Año de Bachillerato General con preparación pre-universitaria.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <h4 class="font-bold text-cai-navy text-sm flex items-center gap-2"><i class="fa-solid fa-check-circle text-cai-blue"></i> Proyectos Especiales</h4>
+                                <p class="text-xs text-slate-600 mt-1">Talleres de Radio y TV, seminarios de liderazgo y servicio social.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-500">
+                                <span class="font-bold text-cai-navy block">Proyección Universitaria</span>
+                                Orientación vocacional y valores para la vida
+                            </div>
+                            <button onclick="openAdmissionModal('Bachillerato General (2 años)')" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                                <span>Solicitar Info de Bachillerato</span>
+                                <i class="fa-solid fa-arrow-right text-cai-amber"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. NOTICIAS Y VIDA ESTUDIANTIL (ESTILO UDB CON MODAL DE LECTURA)
+    ====================================================================== -->
+    <section id="noticias" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-cai-sky px-3 py-1 rounded-full">Actualidad y Eventos</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cai-navy mt-2">Noticias y Vida Estudiantil</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">Descubre las actividades académicas, talleres creativos y proyectos que fortalecen el talento de nuestros estudiantes.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7">
+                
+                <!-- Noticia 1: Taller de Radio y Televisión -->
+                <article class="bg-white rounded-3xl shadow-card hover:shadow-xl border border-slate-100 overflow-hidden flex flex-col transition-all duration-300 group">
+                    <div class="relative h-52 overflow-hidden bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" 
+                             alt="Taller de Radio y Televisión CAI" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x500/061A40/FBBF24?text=Taller+Radio+y+TV'">
+                        <span class="absolute top-4 left-4 bg-cai-blue text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            #RadioyTelevision
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-medium mb-2">
+                                <i class="fa-regular fa-calendar text-cai-blue"></i>
+                                <span>Vida Estudiantil • Innovación</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cai-navy group-hover:text-cai-blue transition-colors">
+                                Estudiantes destacan en el Taller de Radio y Televisión CAI
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-2.5 line-clamp-3">
+                                Nuestros jóvenes desarrollan habilidades de locución, guionismo, producción audiovisual y manejo de cámaras, proyectando su talento comunicativo con valores.
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(0)" class="text-cai-blue hover:text-cai-navy font-bold text-sm inline-flex items-center gap-2 pt-2 cursor-pointer">
+                            <span>Leer nota completa</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Noticia 2: Feria de Ciencias e Innovación -->
+                <article class="bg-white rounded-3xl shadow-card hover:shadow-xl border border-slate-100 overflow-hidden flex flex-col transition-all duration-300 group">
+                    <div class="relative h-52 overflow-hidden bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Feria de Ciencias y Tecnología CAI" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x500/0047AB/FFFFFF?text=Feria+de+Ciencias+CAI'">
+                        <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Académico
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-medium mb-2">
+                                <i class="fa-regular fa-calendar text-cai-blue"></i>
+                                <span>Ciencia y Creatividad</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cai-navy group-hover:text-cai-blue transition-colors">
+                                Feria de Ciencias y Tecnología: Ingenio desde Parvularia hasta Bachillerato
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-2.5 line-clamp-3">
+                                Con entusiasmo y rigor metodológico, los estudiantes presentaron proyectos experimentales, robótica básica y soluciones ecológicas ante padres y docentes.
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(1)" class="text-cai-blue hover:text-cai-navy font-bold text-sm inline-flex items-center gap-2 pt-2 cursor-pointer">
+                            <span>Leer nota completa</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Noticia 3: Preparativos Año Lectivo 2027 -->
+                <article class="bg-white rounded-3xl shadow-card hover:shadow-xl border border-slate-100 overflow-hidden flex flex-col transition-all duration-300 group">
+                    <div class="relative h-52 overflow-hidden bg-cai-navy">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80" 
+                             alt="Preparativos Año Lectivo 2027" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x500/061A40/FFFFFF?text=Matricula+2027+CAI'">
+                        <span class="absolute top-4 left-4 bg-cai-gold text-cai-navy text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                            Admisiones 2027
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-medium mb-2">
+                                <i class="fa-regular fa-calendar text-cai-blue"></i>
+                                <span>Año Lectivo 2027</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cai-navy group-hover:text-cai-blue transition-colors">
+                                Abierto el proceso de matrícula y renovación para el Año Lectivo 2027
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-2.5 line-clamp-3">
+                                Conoce las fechas de inscripción, requisitos para nuevo ingreso y modalidades de atención personalizada para asegurar el lugar de tus hijos este 2027.
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(2)" class="text-cai-blue hover:text-cai-navy font-bold text-sm inline-flex items-center gap-2 pt-2 cursor-pointer">
+                            <span>Leer nota completa</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. AGENDA ESCOLAR Y REQUISITOS DE ADMISIÓN 2027
+    ====================================================================== -->
+    <section id="agenda" class="py-16 sm:py-20 bg-cai-sky/50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                
+                <!-- Left Column: Agenda / Próximas Fechas -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-white px-3 py-1 rounded-full shadow-xs">Calendario Institucional</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy mt-3">Agenda y Fechas Clave</h2>
+                        <p class="text-sm text-slate-600 mt-1">Planifica con tiempo el ingreso y actividades de inicio de año.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Fecha 1 -->
+                        <div class="bg-white p-4 rounded-2xl shadow-card border border-slate-100 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-cai-blue text-white flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[11px] font-bold uppercase text-cai-amber">DIC-ENE</span>
+                                <span class="font-display font-extrabold text-xl leading-none mt-0.5">2027</span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-emerald-600 uppercase">En Curso</span>
+                                <h3 class="font-bold text-cai-navy text-base">Matrícula Ordinaria y Nuevo Ingreso</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Atención en oficinas administrativas y pre-registro web.</p>
+                            </div>
+                        </div>
+
+                        <!-- Fecha 2 -->
+                        <div class="bg-white p-4 rounded-2xl shadow-card border border-slate-100 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-cai-navy text-white flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[11px] font-bold uppercase text-cai-amber">ENE</span>
+                                <span class="font-display font-extrabold text-xl leading-none mt-0.5">16</span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-cai-blue uppercase">Inducción Familiar</span>
+                                <h3 class="font-bold text-cai-navy text-base">Reunión General de Padres de Familia</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Entrega de lineamientos académicos, horarios y normativa 2027.</p>
+                            </div>
+                        </div>
+
+                        <!-- Fecha 3 -->
+                        <div class="bg-white p-4 rounded-2xl shadow-card border border-slate-100 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-cai-gold text-cai-navy flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[11px] font-extrabold uppercase">ENE</span>
+                                <span class="font-display font-extrabold text-xl leading-none mt-0.5">20</span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-700 uppercase">Apertura Oficial</span>
+                                <h3 class="font-bold text-cai-navy text-base">Inauguración Año Lectivo 2027</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Acto cívico-espiritual de bienvenida a todos los niveles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Admisiones 2027 Box -->
+                <div id="admisiones" class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-slate-100 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Proceso de Admisión</span>
+                            <span class="text-xs font-semibold text-slate-500">Cupos Limitados por Sección</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cai-navy">Requisitos para Nuevo Ingreso 2027</h2>
+                        <p class="text-sm text-slate-600">
+                            Para formalizar la inscripción de tu hijo(a) en el Colegio Amigos de Israel, ten a la mano la siguiente documentación:
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+                                <i class="fa-solid fa-file-lines text-cai-blue mt-0.5"></i>
+                                <span class="text-xs sm:text-sm text-slate-700">Partida de nacimiento original reciente.</span>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+                                <i class="fa-solid fa-certificate text-cai-blue mt-0.5"></i>
+                                <span class="text-xs sm:text-sm text-slate-700">Certificado de notas del grado anterior (de 2.º grado a Bachillerato).</span>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+                                <i class="fa-solid fa-user-check text-cai-blue mt-0.5"></i>
+                                <span class="text-xs sm:text-sm text-slate-700">Constancia de buena conducta de la institución de procedencia.</span>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50">
+                                <i class="fa-solid fa-id-card text-cai-blue mt-0.5"></i>
+                                <span class="text-xs sm:text-sm text-slate-700">Copia de DUI del padre, madre o responsable legal y NIE del estudiante.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <p class="text-sm font-bold text-cai-navy">¿Deseas iniciar el trámite hoy mismo?</p>
+                            <p class="text-xs text-slate-500">Completa nuestra ficha rápida o escríbenos por WhatsApp.</p>
+                        </div>
+                        <button onclick="openAdmissionModal()" class="w-full sm:w-auto bg-cai-gold hover:bg-cai-amber text-cai-navy font-extrabold px-6 py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>Pre-Inscripción en Línea</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         10. UBICACIÓN EXACTA Y MAPA INTERACTIVO (KM 67 CALLE BYPASS)
+    ====================================================================== -->
+    <section id="ubicacion" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-cai-blue bg-cai-sky px-3 py-1 rounded-full">Cómo Llegar</span>
+                        <h2 class="font-display font-extrabold text-3xl text-cai-navy mt-3">Ubicación Estratégica en Santa Ana</h2>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Contamos con instalaciones accesibles sobre una de las principales vías de conectividad de Santa Ana, facilitando el traslado seguro de nuestros estudiantes.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-cai-blue text-white flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-cai-navy text-sm">Dirección Exacta</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">Km 67 Calle Bypass, Carretera a Metapán, Santa Ana, El Salvador.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-cai-gold text-cai-navy flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-bus-simple"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-cai-navy text-sm">Transporte Público</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">Acceso directo mediante <strong>Ruta de buses 51F</strong> con parada frente a nuestras instalaciones.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <a href="https://wa.me/50379684174?text=Hola%20Colegio%20Amigos%20de%20Israel,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20admisiones%202027." 
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>(+503) 7968-4174</span>
+                            </a>
+                            <a href="https://wa.me/50363114444?text=Hola%20Colegio%20Amigos%20de%20Israel,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20matr%C3%ADcula%202027." 
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>(+503) 6311-4444</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Container -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl overflow-hidden shadow-soft border border-slate-200 bg-slate-100 h-[360px] sm:h-[420px] relative">
+                        <iframe 
+                            title="Mapa de ubicación Colegio Amigos de Israel Santa Ana"
+                            src="https://www.google.com/maps?q=Km+67+Calle+Bypass+Carretera+a+Metapan+Santa+Ana+El+Salvador&output=embed" 
+                            class="w-full h-full border-0" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         11. PIE DE PÁGINA INSTITUCIONAL COMPLETO (ESTILO UDB)
+    ====================================================================== -->
+    <footer id="contacto" class="bg-cai-navy text-slate-300 pt-16 pb-8 border-t-4 border-cai-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Column 1: Institucional Brand -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center">
+                            <img src="https://i.ibb.co/v4P7Z8K/logo-cai.png" alt="Logo CAI" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden font-display font-extrabold text-cai-navy text-sm">CAI</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-white text-lg leading-tight">Colegio Amigos de Israel</h3>
+                            <p class="text-xs text-cai-amber font-semibold">Santa Ana, El Salvador</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Más de 35 años formando niños y jóvenes con excelencia académica, visión tecnológica y principios cristianos sólidos.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook CAI" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-cai-blue text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram CAI" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-pink-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube CAI" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://wa.me/50379684174" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp CAI" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Oferta Académica -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">Oferta Educativa</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#oferta" onclick="switchAcademicTab('parvularia')" class="hover:text-cai-amber transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-cai-amber text-xs"></i> Parvularia (Kínder 4, 5 y 6)</a></li>
+                        <li><a href="#oferta" onclick="switchAcademicTab('basica')" class="hover:text-cai-amber transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-cai-amber text-xs"></i> Educación Básica (1.º a 9.º)</a></li>
+                        <li><a href="#oferta" onclick="switchAcademicTab('bachillerato')" class="hover:text-cai-amber transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-cai-amber text-xs"></i> Bachillerato General (2 años)</a></li>
+                        <li><a href="#noticias" class="hover:text-cai-amber transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-cai-amber text-xs"></i> Talleres de Radio y TV</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Enlaces de Interés -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">Enlaces Rápidos</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#institucional" class="hover:text-cai-amber transition-colors">Institucional</a></li>
+                        <li><a href="#autoridades" class="hover:text-cai-amber transition-colors">Autoridades</a></li>
+                        <li><a href="#admisiones" class="hover:text-cai-amber transition-colors">Admisiones 2027</a></li>
+                        <li><a href="#agenda" class="hover:text-cai-amber transition-colors">Agenda Escolar</a></li>
+                        <li><button onclick="openAdmissionModal()" class="hover:text-cai-amber transition-colors cursor-pointer">Pre-Inscripción</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contacto Directo -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">Contacto Oficial</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-cai-amber mt-1"></i>
+                            <span>Km 67 Calle Bypass, Carretera a Metapán, Ruta 51F, Santa Ana.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-cai-amber"></i>
+                            <a href="tel:+50379684174" class="hover:text-white transition-colors">(+503) 7968-4174</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-cai-amber"></i>
+                            <a href="https://wa.me/50363114444" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">(+503) 6311-4444</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-cai-amber"></i>
+                            <span>Lun - Vie: 7:00 a.m. - 3:30 p.m.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 - 2027 <strong>Colegio Amigos de Israel (CAI)</strong>. Todos los derechos reservados.</p>
+                <p>Santa Ana, El Salvador • <em>"Instruye al niño en su camino..."</em></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         BOTÓN FLOTANTE DE WHATSAPP
+    ====================================================================== -->
+    <a href="https://wa.me/50379684174?text=Hola%20Colegio%20Amigos%20de%20Israel,%20deseo%20informaci%C3%B3n%20sobre%20Matr%C3%ADcula%202027." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- =====================================================================
+         MODAL 1: PRE-INSCRIPCIÓN EN LÍNEA AÑO LECTIVO 2027
+    ====================================================================== -->
+    <div id="admission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cai-navy/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-gradient-to-r from-cai-navy to-cai-blue p-6 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-cai-amber">Año Lectivo 2027</span>
+                    <h3 class="font-display font-extrabold text-xl">Pre-Inscripción en Línea CAI</h3>
+                </div>
+                <button onclick="closeAdmissionModal()" aria-label="Cerrar formulario" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-cai-navy uppercase mb-1">Nombre completo del estudiante *</label>
+                    <input type="text" id="student-name" required placeholder="Ej. Mateo Alejandro Hernández" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="academic-level" class="block text-xs font-bold text-cai-navy uppercase mb-1">Nivel al que aplica *</label>
+                        <select id="academic-level" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm bg-white">
+                            <option value="Parvularia (Kínder 4 a 6)">Parvularia (Kínder 4 a 6)</option>
+                            <option value="Educación Básica (1° a 9° grado)">Educación Básica (1.º a 9.º grado)</option>
+                            <option value="Bachillerato General (2 años)">Bachillerato General (2 años)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="student-grade" class="block text-xs font-bold text-cai-navy uppercase mb-1">Grado específico 2027 *</label>
+                        <input type="text" id="student-grade" required placeholder="Ej. Kínder 5, 4° Grado, 1° Bach." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="parent-name" class="block text-xs font-bold text-cai-navy uppercase mb-1">Nombre del Padre / Madre *</label>
+                        <input type="text" id="parent-name" required placeholder="Nombre del encargado" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="parent-phone" class="block text-xs font-bold text-cai-navy uppercase mb-1">Teléfono / WhatsApp *</label>
+                        <input type="tel" id="parent-phone" required placeholder="Ej. 7890-1234" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="whatsapp-line" class="block text-xs font-bold text-cai-navy uppercase mb-1">Canal de atención preferido</label>
+                    <select id="whatsapp-line" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cai-blue focus:ring-2 focus:ring-cai-blue/20 outline-none text-sm bg-white">
+                        <option value="50379684174">WhatsApp Principal CAI — (+503) 7968-4174</option>
+                        <option value="50363114444">WhatsApp Admisiones CAI — (+503) 6311-4444</option>
+                    </select>
+                </div>
+
+                <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"></div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Enviar Solicitud por WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="saveLocalPreRegistration()" class="bg-cai-sky hover:bg-cai-blue/15 text-cai-navy font-bold py-3 px-4 rounded-xl transition-all text-sm cursor-pointer">
+                        Registrar en Pantalla
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: LECTOR DE NOTICIAS Y SERVICIOS DIGITALES
+    ====================================================================== -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cai-navy/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden">
+            <div class="bg-cai-navy p-6 text-white flex items-center justify-between">
+                <span id="info-modal-badge" class="text-xs font-bold uppercase tracking-wider bg-cai-gold text-cai-navy px-3 py-1 rounded-full">Comunidad CAI</span>
+                <button onclick="closeInfoModal()" aria-label="Cerrar ventana" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <h3 id="info-modal-title" class="font-display font-extrabold text-2xl text-cai-navy">Título</h3>
+                <p id="info-modal-body" class="text-sm sm:text-base text-slate-600 leading-relaxed">Contenido</p>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                    <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cerrar</button>
+                    <a id="info-modal-cta" href="#contacto" onclick="closeInfoModal()" class="bg-cai-blue hover:bg-cai-navy text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition-all">
+                        Más información
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT VANILLA INTERACTIVO
+    ====================================================================== -->
+    <script>
+        // 1. Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 2. Hero Carousel Logic (Auto-play + Manual Controls)
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('w-2.5', 'bg-white/40');
+                    dot.classList.add('w-8', 'bg-cai-amber');
+                } else {
+                    dot.classList.remove('w-8', 'bg-cai-amber');
+                    dot.classList.add('w-2.5', 'bg-white/40');
+                }
+            });
+
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            const prev = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(prev);
+        }
+
+        function startCarousel() {
+            slideInterval = setInterval(nextSlide, 6500);
+        }
+
+        function resetCarousel() {
+            clearInterval(slideInterval);
+            startCarousel();
+        }
+
+        document.getElementById('next-slide').addEventListener('click', () => {
+            nextSlide();
+            resetCarousel();
+        });
+
+        document.getElementById('prev-slide').addEventListener('click', () => {
+            prevSlide();
+            resetCarousel();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.getAttribute('data-index'), 10);
+                showSlide(idx);
+                resetCarousel();
+            });
+        });
+
+        // 3. Institutional Tabs (Historia / Misión / Valores)
+        function selectInstTab(tabName) {
+            document.querySelectorAll('.inst-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.inst-tab-btn').forEach(b => {
+                b.classList.remove('bg-cai-blue', 'text-white');
+                b.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            const activePanel = document.getElementById(`inst-panel-${tabName}`);
+            const activeBtn = document.getElementById(`inst-btn-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-cai-blue', 'text-white');
+            }
+        }
+
+        // 4. Academic Offer Tabs (Parvularia / Básica / Bachillerato)
+        function switchAcademicTab(level) {
+            document.querySelectorAll('.acad-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.acad-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-cai-blue', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            const targetPanel = document.getElementById(`tab-panel-${level}`);
+            const targetBtn = document.getElementById(`tab-btn-${level}`);
+
+            if (targetPanel) targetPanel.classList.remove('hidden');
+            if (targetBtn) {
+                targetBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                targetBtn.classList.add('bg-cai-blue', 'text-white', 'shadow-md');
+            }
+        }
+
+        // 5. Pre-Inscripción Modal & WhatsApp Integration
+        const admissionModal = document.getElementById('admission-modal');
+        const levelSelect = document.getElementById('academic-level');
+        const formFeedback = document.getElementById('form-feedback');
+
+        function openAdmissionModal(preselectedLevel = '') {
+            if (preselectedLevel && levelSelect) {
+                levelSelect.value = preselectedLevel;
+            }
+            formFeedback.classList.add('hidden');
+            admissionModal.classList.remove('hidden');
+            admissionModal.classList.add('flex');
+        }
+
+        function closeAdmissionModal() {
+            admissionModal.classList.add('hidden');
+            admissionModal.classList.remove('flex');
+        }
+
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            const student = document.getElementById('student-name').value.trim();
+            const level = document.getElementById('academic-level').value;
+            const grade = document.getElementById('student-grade').value.trim();
+            const parent = document.getElementById('parent-name').value.trim();
+            const phone = document.getElementById('parent-phone').value.trim();
+            const targetWhatsApp = document.getElementById('whatsapp-line').value;
+
+            const message = `¡Hola Colegio Amigos de Israel! Deseo solicitar pre-inscripción para el Año Lectivo 2027:\n\n` +
+                            `• *Estudiante:* ${student}\n` +
+                            `• *Nivel:* ${level}\n` +
+                            `• *Grado 2027:* ${grade}\n` +
+                            `• *Encargado:* ${parent}\n` +
+                            `• *Teléfono de contacto:* ${phone}\n\n` +
+                            `Quedo atento(a) a los pasos a seguir. ¡Muchas gracias!`;
+
+            const whatsappUrl = `https://wa.me/${targetWhatsApp}?text=${encodeURIComponent(message)}`;
+            
+            formFeedback.textContent = `¡Solicitud lista para ${student}! Abriendo WhatsApp oficial del Colegio Amigos de Israel...`;
+            formFeedback.classList.remove('hidden');
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function saveLocalPreRegistration() {
+            const student = document.getElementById('student-name').value.trim();
+            const level = document.getElementById('academic-level').value;
+            const grade = document.getElementById('student-grade').value.trim();
+            const parent = document.getElementById('parent-name').value.trim();
+            const phone = document.getElementById('parent-phone').value.trim();
+
+            if (!student || !grade || !parent || !phone) {
+                formFeedback.textContent = 'Por favor completa todos los campos obligatorios marcados con (*).';
+                formFeedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                formFeedback.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+                return;
+            }
+
+            formFeedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ¡Pre-registro guardado! El equipo de Admisiones CAI se comunicará al <strong>${phone}</strong> para confirmar el cupo de <strong>${student}</strong> (${level} - ${grade}).`;
+            formFeedback.classList.remove('hidden', 'bg-amber-50', 'border-amber-200', 'text-amber-800');
+            formFeedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        }
+
+        // 6. News & Digital Services Reader Modal
+        const newsArticles = [
+            {
+                badge: '#RadioyTelevision • Vida Estudiantil',
+                title: 'Estudiantes destacan en el Taller de Radio y Televisión CAI',
+                body: 'Como parte de nuestra apuesta por la innovación educativa, el Taller de Radio y Televisión del Colegio Amigos de Israel brinda a los estudiantes un espacio práctico para desarrollar seguridad al hablar en público, redacción de guiones, locución radial, producción audiovisual y trabajo en equipo. Este proyecto fortalece las competencias comunicativas de nuestros jóvenes bajo principios éticos y cristianos.',
+                ctaText: 'Solicitar información de Admisiones 2027',
+                ctaHref: '#admisiones'
+            },
+            {
+                badge: 'Académico • Ciencia y Tecnología',
+                title: 'Feria de Ciencias y Tecnología: Ingenio desde Parvularia hasta Bachillerato',
+                body: 'La comunidad educativa del CAI celebró con éxito su exposición anual de ciencia, creatividad y tecnología. Desde experimentos sensoriales en Educación Parvularia hasta prototipos tecnológicos y proyectos ambientales en Educación Básica y Bachillerato General, nuestros estudiantes demostraron investigación rigurosa y pasión por aprender.',
+                ctaText: 'Conocer Oferta Educativa',
+                ctaHref: '#oferta'
+            },
+            {
+                badge: 'Admisiones 2027 • Matrícula Abierta',
+                title: 'Abierto el proceso de matrícula y renovación para el Año Lectivo 2027',
+                body: 'Informamos a todas las familias de Santa Ana que ya se encuentra habilitado el proceso de inscripción para Parvularia (Kínder 4, 5 y 6), Educación Básica (1.º a 9.º grado) y Bachillerato General (2 años). Visítanos en Km 67 Calle Bypass o contáctanos vía WhatsApp al (+503) 7968-4174 y (+503) 6311-4444.',
+                ctaText: 'Ver Requisitos 2027',
+                ctaHref: '#admisiones'
+            }
+        ];
+
+        const infoModal = document.getElementById('info-modal');
+
+        function openNewsModal(index) {
+            const article = newsArticles[index];
+            if (!article) return;
+            document.getElementById('info-modal-badge').textContent = article.badge;
+            document.getElementById('info-modal-title').textContent = article.title;
+            document.getElementById('info-modal-body').textContent = article.body;
+            const cta = document.getElementById('info-modal-cta');
+            cta.textContent = article.ctaText;
+            cta.href = article.ctaHref;
+
+            infoModal.classList.remove('hidden');
+            infoModal.classList.add('flex');
+        }
+
+        function openServiceInfo(title, body, ctaText, ctaHref) {
+            document.getElementById('info-modal-badge').textContent = 'Servicios Digitales CAI';
+            document.getElementById('info-modal-title').textContent = title;
+            document.getElementById('info-modal-body').textContent = body;
+            const cta = document.getElementById('info-modal-cta');
+            cta.textContent = ctaText;
+            cta.href = ctaHref;
+
+            infoModal.classList.remove('hidden');
+            infoModal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            infoModal.classList.add('hidden');
+            infoModal.classList.remove('flex');
+        }
+
+        // Close modals on backdrop click or Escape key
+        window.addEventListener('click', (e) => {
+            if (e.target === admissionModal) closeAdmissionModal();
+            if (e.target === infoModal) closeInfoModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAdmissionModal();
+                closeInfoModal();
+            }
+        });
+
+        // Initialize on window load
+        window.onload = function() {
+            startCarousel();
+        };
+    </script>
+</body>
+</html>
