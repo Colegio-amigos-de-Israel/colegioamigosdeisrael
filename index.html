@@ -546,7 +546,7 @@
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="font-display text-xl font-extrabold text-cai-navy">Panel de Administración CAI</h3>
-      <p class="text-xs text-slate-500 mt-1">Gestión web, carga directa de imágenes en Firebase Database y reservas de Nuevo Ingreso 2027.</p>
+      <p class="text-xs text-slate-500 mt-1">Gestión web, ubicación en mapa, carga directa de imágenes en Firebase y reservas 2027.</p>
       <form onsubmit="verifyAdminLogin(event)" class="mt-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario</label>
@@ -575,7 +575,7 @@
           </div>
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Base de Datos CAI</h3>
-            <p class="text-[11px] text-emerald-100">Las imágenes y textos se guardan directo en Firebase Realtime Database</p>
+            <p class="text-[11px] text-emerald-100">Las imágenes, mapa y textos se guardan directo en Firebase Realtime Database</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
@@ -598,7 +598,7 @@
       <!-- CMS Navigation Tabs -->
       <div class="bg-slate-100 px-6 py-3 flex flex-wrap gap-2 border-b border-slate-200">
         <button onclick="switchCmsTab('general')" id="cmstab-general" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-school mr-1.5"></i>1. Identidad & Contacto
+          <i class="fa-solid fa-school mr-1.5"></i>1. Identidad, Mapa & Contacto
         </button>
         <button onclick="switchCmsTab('hero')" id="cmstab-hero" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
           <i class="fa-solid fa-images mr-1.5"></i>2. Carrusel Hero
@@ -617,10 +617,10 @@
       <!-- CMS Body -->
       <div class="p-6 sm:p-8 max-h-[72vh] overflow-y-auto space-y-6">
 
-        <!-- TAB 1: GENERAL & IDENTITY -->
+        <!-- TAB 1: GENERAL, MAP & IDENTITY -->
         <div id="cms-view-general" class="cms-view space-y-5">
           <div class="bg-cai-light border border-cai-blue/20 rounded-2xl p-4 text-xs text-cai-navy leading-relaxed">
-            <strong>Almacenamiento directo en Base de Datos:</strong> Al seleccionar una imagen desde tu dispositivo, se optimiza automáticamente y se guarda dentro de la base de datos de la página en Firebase sin depender de páginas externas.
+            <strong>Almacenamiento directo en Base de Datos:</strong> Al seleccionar una imagen desde tu dispositivo o actualizar la ubicación del mapa, se guarda directamente en Firebase Realtime Database.
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -633,11 +633,12 @@
               <input id="edit-school-sub" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
 
+            <!-- ESCUDO / LOGO -->
             <div class="sm:col-span-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex items-center gap-3.5">
                 <img id="preview-logo-thumb" src="" alt="Vista previa escudo" class="w-14 h-14 rounded-full object-cover bg-white border border-slate-200 hidden" />
                 <div>
-                  <span class="block text-xs font-extrabold text-cai-navy uppercase">Escudo / Logo Institucional (Redondo)</span>
+                  <span class="block text-xs font-extrabold text-cai-navy uppercase">Escudo / Logo Institucional (Encabezado y Pie de Página)</span>
                   <span id="status-logo-img" class="text-[11px] text-slate-500">Sin imagen cargada (usando insignia CAI)</span>
                 </div>
               </div>
@@ -649,6 +650,49 @@
                 <button type="button" onclick="clearImageField('logo')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2.5 rounded-xl text-xs font-bold">
                   Quitar
                 </button>
+              </div>
+            </div>
+
+            <!-- SECCIÓN DEDICADA DE UBICACIÓN Y MAPA -->
+            <div class="sm:col-span-2 bg-cai-light/60 p-5 rounded-2xl border-2 border-cai-blue/25 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-cai-blue text-white flex items-center justify-center">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-extrabold text-sm text-cai-navy">Ubicación en Google Maps (Dónde queda el colegio)</h4>
+                    <p class="text-[11px] text-slate-600">Escribe el nombre del colegio, dirección o pega coordenadas GPS de Google Maps (ej. <code>14.0125,-89.5597</code>).</p>
+                  </div>
+                </div>
+                <button type="button" onclick="previewAdminMap()" class="bg-cai-navy hover:bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-magnifying-glass-location"></i> Actualizar Vista Previa
+                </button>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-3">
+                  <label class="block text-xs font-bold text-cai-navy uppercase mb-1">Buscar Lugar o Coordenadas GPS del Colegio *</label>
+                  <input id="edit-map-query" type="text" oninput="previewAdminMap()" placeholder="Ej. Colegio Amigos de Israel, Santa Ana o 14.0125,-89.5597" class="w-full px-3.5 py-2.5 rounded-xl border border-cai-blue/30 bg-white text-sm font-medium" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Pin en el Mapa</label>
+                  <input id="edit-map-pin-title" type="text" placeholder="Colegio Amigos de Israel · Santa Ana" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Texto de Referencia del Pin</label>
+                  <input id="edit-map-pin-sub" type="text" placeholder="Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+                </div>
+              </div>
+
+              <div class="rounded-xl overflow-hidden border border-slate-300 bg-white h-52">
+                <iframe
+                  id="admin-map-preview-iframe"
+                  title="Vista previa del mapa en panel"
+                  src="https://www.google.com/maps?q=14.0125,-89.5597&z=15&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy">
+                </iframe>
               </div>
             </div>
 
@@ -665,24 +709,12 @@
               <input id="edit-wa-2" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dirección Física</label>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dirección Física Escrita</label>
               <input id="edit-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ruta / Transporte Público</label>
               <input id="edit-route" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Coordenadas o Lugar en Mapa (Lat,Lng o Dirección)</label>
-              <input id="edit-map-query" type="text" placeholder="Ej. 14.0125,-89.5597" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Pin en el Mapa</label>
-              <input id="edit-map-pin-title" type="text" placeholder="Ej. Colegio Amigos de Israel · Santa Ana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Referencia del Pin en el Mapa</label>
-              <input id="edit-map-pin-sub" type="text" placeholder="Ej. Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Misión Institucional</label>
@@ -1562,6 +1594,14 @@
       }
     }
 
+    function previewAdminMap() {
+      const qInput = document.getElementById('edit-map-query');
+      const iframe = document.getElementById('admin-map-preview-iframe');
+      if (!qInput || !iframe) return;
+      const val = qInput.value.trim() || '14.0125,-89.5597';
+      iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(val)}&z=15&output=embed`;
+    }
+
     function saveAdminCredentialsOnly() {
       const u = document.getElementById('cms-new-user').value.trim() || 'admin';
       const p = document.getElementById('cms-new-pass').value.trim() || 'CAI2027%';
@@ -1657,6 +1697,7 @@
       document.getElementById('edit-map-pin-sub').value = siteData.mapPinSub || siteData.address;
       document.getElementById('edit-mission').value = siteData.mission;
       document.getElementById('edit-vision').value = siteData.vision;
+      previewAdminMap();
 
       const logoThumb = document.getElementById('preview-logo-thumb');
       const logoStatus = document.getElementById('status-logo-img');
@@ -1882,7 +1923,7 @@
         localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
         if (window.saveSiteConfigToDB) {
           await window.saveSiteConfigToDB(siteData);
-          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios e imágenes ya están en vivo.');
+          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios, mapa e imágenes ya están en vivo.');
         } else {
           showCmsStatus('Guardado en caché local. Verifica la conexión a Firebase.');
         }
