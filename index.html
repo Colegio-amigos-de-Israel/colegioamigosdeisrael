@@ -97,8 +97,8 @@
         <!-- Brand Logo -->
         <a href="#inicio" class="flex items-center gap-3.5 group">
           <div class="w-12 h-12 rounded-xl bg-cai-light border border-cai-blue/20 flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition">
-            <img id="ui-logo-img" src="https://iili.io/oIRGmpR.png" alt="Escudo Colegio Amigos de Israel" class="w-10 h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display:none" class="w-full h-full bg-cai-blue text-white font-display font-black text-base items-center justify-center">CAI</div>
+            <img id="ui-logo-img" src="" alt="Escudo Colegio Amigos de Israel" class="w-10 h-10 object-contain hidden" />
+            <div id="ui-logo-fallback" class="w-full h-full bg-cai-blue text-white font-display font-black text-base flex items-center justify-center">CAI</div>
           </div>
           <div>
             <span id="ui-school-name" class="block font-display font-extrabold text-cai-navy text-base sm:text-lg leading-tight tracking-tight">
@@ -174,11 +174,10 @@
     </div>
   </header>
 
-  <!-- HERO CAROUSEL (DYNAMICALLY RENDERED) -->
+  <!-- HERO CAROUSEL -->
   <section id="inicio" class="relative bg-cai-navy overflow-hidden">
     <div id="hero-slides-container" class="relative h-[540px] sm:h-[580px] lg:h-[620px]"></div>
 
-    <!-- Carousel Controls -->
     <div class="absolute bottom-6 left-0 right-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <div id="hero-dots-container" class="flex items-center gap-2.5"></div>
@@ -223,7 +222,6 @@
         <p class="text-slate-600 mt-3 text-base">Programas acreditados por el Ministerio de Educación con acompañamiento personalizado, valores cristianos y herramientas tecnológicas.</p>
       </div>
 
-      <!-- Interactive Level Tabs -->
       <div class="flex flex-wrap justify-center gap-3 mb-10">
         <button id="tab-parvularia" onclick="selectLevel('parvularia')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-blue text-white shadow-md">
           <i class="fa-solid fa-shapes mr-2"></i>Educación Parvularia
@@ -236,7 +234,6 @@
         </button>
       </div>
 
-      <!-- Dynamic Level Content Card -->
       <div id="level-detail-card" class="bg-cai-slate rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm"></div>
     </div>
   </section>
@@ -355,7 +352,7 @@
                 </div>
                 <div>
                   <h4 class="font-bold text-sm text-cai-navy">Acceso de Transporte Público</h4>
-                  <p id="ui-contact-route" class="text-sm text-slate-600">Ruta de buses <strong>51F</strong> con parada accesible frente al sector Bypass.</p>
+                  <p id="ui-contact-route" class="text-sm text-slate-600">Ruta de buses 51F con parada accesible frente al sector Bypass.</p>
                 </div>
               </div>
 
@@ -461,7 +458,7 @@
 
   <!-- ADMISSION 2027 MODAL -->
   <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
       <button onclick="closeAdmissionModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -542,7 +539,7 @@
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="font-display text-xl font-extrabold text-cai-navy">Panel de Administración CAI</h3>
-      <p class="text-xs text-slate-500 mt-1">Acceso autorizado para gestión web, imágenes en GitHub y pre-inscripciones 2027.</p>
+      <p class="text-xs text-slate-500 mt-1">Gestión web, carga directa de imágenes en Firebase Database y pre-inscripciones 2027.</p>
       <form onsubmit="verifyAdminLogin(event)" class="mt-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario</label>
@@ -560,24 +557,24 @@
     </div>
   </div>
 
-  <!-- CMS CONTROL PANEL MODAL (GITHUB STORAGE + FIREBASE LEADS) -->
+  <!-- CMS CONTROL PANEL MODAL (FIREBASE DATABASE STORAGE) -->
   <div id="cms-panel-modal" class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
     <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-4">
       <!-- CMS Header -->
       <div class="bg-cai-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-400 text-cai-navy font-black flex items-center justify-center">
-            <i class="fa-solid fa-sliders"></i>
+            <i class="fa-solid fa-database"></i>
           </div>
           <div>
-            <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Gestor GitHub CAI</h3>
-            <p class="text-[11px] text-slate-300">Las imágenes y datos se guardan directamente en tu repositorio de GitHub</p>
+            <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Base de Datos CAI</h3>
+            <p class="text-[11px] text-slate-300">Las imágenes y textos se guardan directo en Firebase Realtime Database</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="cms-publish-btn" onclick="publishToGitHub()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition">
-            <i class="fa-brands fa-github text-base"></i>
-            <span>Publicar Cambios en GitHub</span>
+          <button id="cms-publish-btn" onclick="publishToDatabase()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Guardar Todo en Base de Datos</span>
           </button>
           <button onclick="closeCmsPanel()" class="bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
             Cerrar
@@ -593,72 +590,32 @@
 
       <!-- CMS Navigation Tabs -->
       <div class="bg-slate-100 px-6 py-3 flex flex-wrap gap-2 border-b border-slate-200">
-        <button onclick="switchCmsTab('github')" id="cmstab-github" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-brands fa-github mr-1.5"></i>1. Conexión GitHub
-        </button>
         <button onclick="switchCmsTab('general')" id="cmstab-general" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-school mr-1.5"></i>2. Identidad & Contacto
+          <i class="fa-solid fa-school mr-1.5"></i>1. Identidad & Contacto
         </button>
         <button onclick="switchCmsTab('hero')" id="cmstab-hero" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-images mr-1.5"></i>3. Carrusel Hero
+          <i class="fa-solid fa-images mr-1.5"></i>2. Carrusel Hero
         </button>
         <button onclick="switchCmsTab('news')" id="cmstab-news" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-newspaper mr-1.5"></i>4. Noticias & Agenda
+          <i class="fa-solid fa-newspaper mr-1.5"></i>3. Noticias & Agenda
         </button>
         <button onclick="switchCmsTab('leads')" id="cmstab-leads" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-user-check mr-1.5"></i>5. Pre-inscripciones 2027
+          <i class="fa-solid fa-user-check mr-1.5"></i>4. Pre-inscripciones 2027
+        </button>
+        <button onclick="switchCmsTab('security')" id="cmstab-security" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
+          <i class="fa-solid fa-key mr-1.5"></i>5. Credenciales Admin
         </button>
       </div>
 
       <!-- CMS Body -->
       <div class="p-6 sm:p-8 max-h-[72vh] overflow-y-auto space-y-6">
 
-        <!-- TAB 1: GITHUB SETTINGS -->
-        <div id="cms-view-github" class="cms-view space-y-5">
+        <!-- TAB 1: GENERAL & IDENTITY -->
+        <div id="cms-view-general" class="cms-view space-y-5">
           <div class="bg-cai-light border border-cai-blue/20 rounded-2xl p-4 text-xs text-cai-navy leading-relaxed">
-            <strong>¿Cómo funciona el guardado en GitHub?</strong> Tu cuenta y repositorio ya están preconfigurados. Solo pega tu <strong>Personal Access Token (classic)</strong> con permiso <code>repo</code> una vez para subir fotos a <code>assets/img/</code> y guardar los cambios en <code>data/site-config.json</code>.
-          </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario / Organización GitHub</label>
-              <input id="gh-owner" type="text" placeholder="Colegio-amigos-de-Israel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre del Repositorio</label>
-              <input id="gh-repo" type="text" placeholder="Colegio-amigos-de-Israel.github.io" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rama (Branch)</label>
-              <input id="gh-branch" type="text" value="main" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Access Token (ghp_...)</label>
-              <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
+            <strong>Almacenamiento directo en Base de Datos:</strong> Al seleccionar una imagen desde tu dispositivo, se optimiza automáticamente y se guarda dentro de la base de datos de la página en Firebase sin depender de páginas externas.
           </div>
 
-          <div class="pt-4 border-t border-slate-100 grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario del Panel Admin</label>
-              <input id="cms-new-user" type="text" placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contraseña del Panel Admin</label>
-              <input id="cms-new-pass" type="text" placeholder="CAI2027%" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="saveGitHubCredentials()" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-              Guardar Configuración Local
-            </button>
-            <button onclick="testGitHubConnection()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-              Probar Conexión con GitHub
-            </button>
-          </div>
-        </div>
-
-        <!-- TAB 2: GENERAL & IDENTITY -->
-        <div id="cms-view-general" class="cms-view hidden space-y-5">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre de la Institución</label>
@@ -668,29 +625,39 @@
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Subtítulo / Lema Superior</label>
               <input id="edit-school-sub" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Logo Institucional (Subir a GitHub)</label>
+
+            <div class="sm:col-span-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <img id="preview-logo-thumb" src="" alt="Vista previa escudo" class="w-14 h-14 rounded-xl object-contain bg-white border border-slate-200 p-1 hidden" />
+                <div>
+                  <span class="block text-xs font-extrabold text-cai-navy uppercase">Escudo / Logo Institucional</span>
+                  <span id="status-logo-img" class="text-[11px] text-slate-500">Sin imagen cargada (usando insignia CAI)</span>
+                </div>
+              </div>
               <div class="flex items-center gap-2">
-                <input id="edit-logo-url" type="text" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs" />
-                <label class="cursor-pointer bg-cai-blue text-white px-3.5 py-2.5 rounded-xl text-xs font-bold hover:bg-cai-navy shrink-0">
-                  <i class="fa-solid fa-upload mr-1"></i> Subir
-                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'logo')" />
+                <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-4 py-2.5 rounded-xl text-xs font-bold transition">
+                  <i class="fa-solid fa-file-image mr-1.5"></i> Elegir Logo desde Dispositivo
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUploadToDB(event, 'logo')" />
                 </label>
+                <button type="button" onclick="clearImageField('logo')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2.5 rounded-xl text-xs font-bold">
+                  Quitar
+                </button>
               </div>
             </div>
+
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Aviso Barra Superior (Top Bar)</label>
               <input id="edit-topbar-badge" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Línea 1 (Sin espacios, con 503)</label>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Línea 1 (503...)</label>
               <input id="edit-wa-1" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Línea 2 (Sin espacios, con 503)</label>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Línea 2 (503...)</label>
               <input id="edit-wa-2" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
-            <div class="sm:col-span-2">
+            <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dirección Física</label>
               <input id="edit-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
@@ -708,13 +675,9 @@
             <h4 class="font-display font-bold text-sm text-cai-navy mb-3">Autoridades Institucionales</h4>
             <div id="cms-authorities-editor" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
-
-          <button onclick="applyGeneralEdits()" class="bg-cai-blue text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-            Aplicar Vista Previa
-          </button>
         </div>
 
-        <!-- TAB 3: HERO CAROUSEL -->
+        <!-- TAB 2: HERO CAROUSEL -->
         <div id="cms-view-hero" class="cms-view hidden space-y-5">
           <div class="flex items-center justify-between">
             <h4 class="font-display font-bold text-sm text-cai-navy">Diapositivas del Banner Principal</h4>
@@ -723,12 +686,9 @@
             </button>
           </div>
           <div id="cms-hero-editor" class="space-y-4"></div>
-          <button onclick="applyHeroEdits()" class="bg-cai-blue text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-            Aplicar Cambios al Carrusel
-          </button>
         </div>
 
-        <!-- TAB 4: NEWS & AGENDA -->
+        <!-- TAB 3: NEWS & AGENDA -->
         <div id="cms-view-news" class="cms-view hidden space-y-6">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -749,33 +709,47 @@
             </div>
             <div id="cms-agenda-editor" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
-
-          <button onclick="applyNewsAndAgendaEdits()" class="bg-cai-blue text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-            Aplicar Noticias y Agenda
-          </button>
         </div>
 
-        <!-- TAB 5: FIREBASE PRE-INSCRIPCIONES 2027 -->
+        <!-- TAB 4: FIREBASE PRE-INSCRIPCIONES 2027 -->
         <div id="cms-view-leads" class="cms-view hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h4 class="font-display font-bold text-sm text-cai-navy">Solicitudes de Nuevo Ingreso 2027 (Firebase Realtime Database)</h4>
-              <p class="text-xs text-slate-500">Registros enviados desde el formulario web del Colegio Amigos de Israel.</p>
+              <h4 class="font-display font-bold text-sm text-cai-navy">Solicitudes de Nuevo Ingreso 2027</h4>
+              <p class="text-xs text-slate-500">Registros guardados en la base de datos de Firebase.</p>
             </div>
             <button onclick="loadFirebaseLeads()" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-4 py-2 rounded-xl text-xs inline-flex items-center gap-1.5">
               <i class="fa-solid fa-rotate"></i> Actualizar Lista
             </button>
           </div>
           <div id="firebase-leads-container" class="space-y-3">
-            <p class="text-xs text-slate-500">Cargando solicitudes desde Firebase...</p>
+            <p class="text-xs text-slate-500">Cargando solicitudes desde la base de datos...</p>
           </div>
+        </div>
+
+        <!-- TAB 5: ADMIN CREDENTIALS -->
+        <div id="cms-view-security" class="cms-view hidden space-y-4">
+          <h4 class="font-display font-bold text-sm text-cai-navy">Credenciales de Acceso al Panel</h4>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario Admin</label>
+              <input id="cms-new-user" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contraseña Admin</label>
+              <input id="cms-new-pass" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <button onclick="saveAdminCredentialsOnly()" class="bg-cai-navy hover:bg-cai-blue text-white font-bold px-5 py-2.5 rounded-xl text-xs">
+            Guardar Credenciales
+          </button>
         </div>
 
       </div>
     </div>
   </div>
 
-  <!-- APPLICATION LOGIC + FIREBASE + GITHUB CMS -->
+  <!-- APPLICATION LOGIC + FIREBASE REALTIME DATABASE STORAGE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -794,21 +768,37 @@
     const fbApp = initializeApp(firebaseConfig);
     const db = getDatabase(fbApp);
 
-    // Expose Firebase helpers to window
+    // Save full site data (including base64 images stored in DB)
+    window.saveSiteConfigToDB = async (dataObj) => {
+      await set(ref(db, 'portal_web/site_config'), dataObj);
+    };
+
+    // Listen for live site data from Firebase Realtime Database
+    window.subscribeSiteConfigFromDB = (onLoaded) => {
+      const configRef = ref(db, 'portal_web/site_config');
+      onValue(configRef, (snapshot) => {
+        if (snapshot.exists()) {
+          onLoaded(snapshot.val());
+        }
+      });
+    };
+
+    // Save admission lead to Firebase Realtime Database
     window.saveLeadToFirebase = async (leadData) => {
       const leadsRef = ref(db, 'preinscripciones_2027');
       const newLeadRef = push(leadsRef);
       await set(newLeadRef, leadData);
     };
 
+    // Load admission leads
     window.loadFirebaseLeads = () => {
       const container = document.getElementById('firebase-leads-container');
-      container.innerHTML = '<p class="text-xs text-slate-500">Consultando base de datos en tiempo real...</p>';
+      container.innerHTML = '<p class="text-xs text-slate-500">Consultando base de datos...</p>';
       const leadsRef = ref(db, 'preinscripciones_2027');
       onValue(leadsRef, (snapshot) => {
         const data = snapshot.val();
         if (!data) {
-          container.innerHTML = '<div class="p-6 text-center bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-500">Aún no hay pre-inscripciones registradas en la nube.</div>';
+          container.innerHTML = '<div class="p-6 text-center bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-500">Aún no hay pre-inscripciones registradas en la base de datos.</div>';
           return;
         }
         const entries = Object.entries(data).reverse();
@@ -846,12 +836,12 @@
 
   <script>
     // ==========================================
-    // 1. DEFAULT SITE DATA
+    // 1. DEFAULT SITE DATA (NO EXTERNAL BROKEN HOSTS)
     // ==========================================
     const DEFAULT_SITE_DATA = {
       schoolName: "COLEGIO AMIGOS DE ISRAEL",
       schoolSub: "Santa Ana · Educación con Valores",
-      logoUrl: "https://iili.io/oIRGmpR.png",
+      logoUrl: "",
       topbarBadge: "Matrícula Abierta 2027",
       address: "Km 67 Calle Bypass, Carretera a Metapán, Santa Ana, El Salvador.",
       routeInfo: "Ruta de buses 51F con parada accesible frente al sector Bypass.",
@@ -866,7 +856,7 @@
           subtitle: "Educación integral desde Parvularia hasta Bachillerato General en un ambiente seguro, moderno y enfocado en el futuro de tus hijos en Santa Ana.",
           ctaPrimary: "Reservar Cupo 2027",
           ctaSecondary: "Explorar Oferta Educativa",
-          image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80"
+          image: ""
         },
         {
           badge: "Innovación y Talento Estudiantil",
@@ -874,7 +864,7 @@
           subtitle: "Potenciamos la creatividad, expresión oral y habilidades digitales de nuestros estudiantes con proyectos reales de producción audiovisual.",
           ctaPrimary: "Ver Proyectos CAI",
           ctaSecondary: "Contactar Administración",
-          image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80"
+          image: ""
         },
         {
           badge: "Comunidad Educativa en Santa Ana",
@@ -882,7 +872,7 @@
           subtitle: "Ubicados estratégicamente en Km 67 Calle Bypass, Carretera a Metapán, con fácil acceso mediante Ruta 51F.",
           ctaPrimary: "Agendar Visita al Campus",
           ctaSecondary: "Ver Ubicación",
-          image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1800&q=80"
+          image: ""
         }
       ],
       metrics: [
@@ -910,7 +900,7 @@
           title: "Taller #RadioyTelevision impulsa el talento comunicativo en estudiantes CAI",
           excerpt: "Jóvenes de primer año participaron en jornadas prácticas de locución, producción radial y conducción televisiva junto a profesionales del medio.",
           fullText: "Como parte de nuestra apuesta por la formación integral, los estudiantes del Colegio Amigos de Israel desarrollaron el taller #RadioyTelevision, fortaleciendo su seguridad escénica, dicción, trabajo en equipo y manejo de herramientas de comunicación modernas.",
-          image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+          image: ""
         },
         {
           tag: "Admisiones 2027",
@@ -918,7 +908,7 @@
           title: "Proceso de Nuevo Ingreso y Traslados para el Año Lectivo 2027",
           excerpt: "Invitamos a las familias de Santa Ana a reservar su cupo en Parvularia, Educación Básica y Bachillerato General.",
           fullText: "El Colegio Amigos de Israel abre sus puertas para el Año Lectivo 2027. Contamos con grupos personalizados, docentes comprometidos, ambiente disciplinado y acompañamiento cercano para el desarrollo académico y espiritual de cada alumno.",
-          image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
+          image: ""
         },
         {
           tag: "Vida Cristiana",
@@ -926,7 +916,7 @@
           title: "Formación en principios y valores que transforman hogares",
           excerpt: "Cada semana celebramos espacios devocionales y actividades cívico-culturales que fortalecen el carácter y la solidaridad.",
           fullText: "En el Colegio Amigos de Israel creemos que la verdadera educación une el conocimiento científico con el temor a Dios y el respeto al prójimo, preparando ciudadanos ejemplares para El Salvador.",
-          image: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80"
+          image: ""
         }
       ],
       agenda: [
@@ -949,7 +939,7 @@
           "Aulas seguras y atención personalizada por sección"
         ],
         requirements: "Partida de nacimiento original, copia de DUI de padres/encargado, tarjeta de vacunas y 2 fotografías tamaño cédula.",
-        image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80"
+        icon: "fa-shapes"
       },
       basica: {
         badge: "1° a 9° Grado · I, II y III Ciclo",
@@ -962,7 +952,7 @@
           "Seguimiento continuo de calificaciones y comunicación con padres"
         ],
         requirements: "Certificado de notas del grado anterior, partida de nacimiento original, constancia de buena conducta y copia de DUI del responsable.",
-        image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1000&q=80"
+        icon: "fa-book-open"
       },
       bachillerato: {
         badge: "Educación Media · 1° y 2° Año",
@@ -975,33 +965,35 @@
           "Formación en liderazgo juvenil y servicio comunitario"
         ],
         requirements: "Certificado de 9° Grado aprobado, partida de nacimiento original, solvencia de institución anterior y copia de DUI del encargado.",
-        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
+        icon: "fa-user-graduate"
       }
     };
 
     let siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
     let currentSlide = 0;
-    let slideInterval = null;
 
     // ==========================================
-    // 2. LOAD REMOTE CONFIG FROM GITHUB IF AVAILABLE
+    // 2. LOAD DATA FROM LOCAL CACHE & FIREBASE DB
     // ==========================================
-    async function loadRemoteSiteConfig() {
-      try {
-        const res = await fetch(`data/site-config.json?v=${Date.now()}`);
-        if (res.ok) {
-          const remoteData = await res.json();
-          siteData = { ...DEFAULT_SITE_DATA, ...remoteData };
-          localStorage.setItem('cai_site_cache', JSON.stringify(siteData));
-        } else {
-          const cached = localStorage.getItem('cai_site_cache');
-          if (cached) siteData = { ...DEFAULT_SITE_DATA, ...JSON.parse(cached) };
-        }
-      } catch (e) {
-        const cached = localStorage.getItem('cai_site_cache');
-        if (cached) siteData = { ...DEFAULT_SITE_DATA, ...JSON.parse(cached) };
+    function initSiteData() {
+      const cached = localStorage.getItem('cai_site_db_cache');
+      if (cached) {
+        try {
+          siteData = { ...DEFAULT_SITE_DATA, ...JSON.parse(cached) };
+        } catch (e) {}
       }
       renderAll();
+
+      const waitDb = setInterval(() => {
+        if (window.subscribeSiteConfigFromDB) {
+          clearInterval(waitDb);
+          window.subscribeSiteConfigFromDB((remoteData) => {
+            siteData = { ...DEFAULT_SITE_DATA, ...remoteData };
+            localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
+            renderAll();
+          });
+        }
+      }, 150);
     }
 
     // ==========================================
@@ -1026,10 +1018,14 @@
       document.getElementById('ui-vision-text').textContent = siteData.vision;
 
       const logoImg = document.getElementById('ui-logo-img');
+      const logoFallback = document.getElementById('ui-logo-fallback');
       if (siteData.logoUrl) {
         logoImg.src = siteData.logoUrl;
-        logoImg.style.display = 'block';
-        logoImg.nextElementSibling.style.display = 'none';
+        logoImg.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+      } else {
+        logoImg.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
       }
 
       const wa1Formatted = formatPhoneDisplay(siteData.wa1);
@@ -1066,9 +1062,13 @@
         const isActive = idx === currentSlide;
         const slideEl = document.createElement('div');
         slideEl.className = `hero-slide absolute inset-0 ${isActive ? 'opacity-100 z-20 scale-100' : 'opacity-0 z-10 scale-105 pointer-events-none'}`;
+        const bgLayer = slide.image
+          ? `<img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" />
+             <div class="absolute inset-0 bg-gradient-to-r from-cai-navy/95 via-cai-navy/80 to-cai-navy/35"></div>`
+          : `<div class="w-full h-full bg-gradient-to-br from-cai-navy via-[#0d355e] to-cai-blue/80"></div>`;
+
         slideEl.innerHTML = `
-          <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-r from-cai-navy/95 via-cai-navy/80 to-cai-navy/35"></div>
+          ${bgLayer}
           <div class="absolute inset-0 flex items-center">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div class="max-w-2xl space-y-5">
@@ -1184,8 +1184,11 @@
       grid.innerHTML = siteData.news.map((n, index) => `
         <article class="card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col justify-between">
           <div>
-            <div class="relative h-52 overflow-hidden">
-              <img src="${n.image}" alt="${n.title}" class="w-full h-full object-cover" />
+            <div class="relative h-48 overflow-hidden bg-gradient-to-br from-cai-navy to-cai-blue flex items-center justify-center">
+              ${n.image
+                ? `<img src="${n.image}" alt="${n.title}" class="w-full h-full object-cover" />`
+                : `<i class="fa-solid fa-school text-white/30 text-5xl"></i>`
+              }
               <span class="absolute top-3.5 left-3.5 bg-cai-navy/90 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur">
                 ${n.tag}
               </span>
@@ -1223,7 +1226,7 @@
     }
 
     // ==========================================
-    // 4. INTERACTIVE CAROUSEL & TABS
+    // 4. CAROUSEL & ACADEMIC TABS
     // ==========================================
     function goToSlide(index) {
       currentSlide = (index + siteData.slides.length) % siteData.slides.length;
@@ -1245,14 +1248,19 @@
       const container = document.getElementById('level-detail-card');
       container.innerHTML = `
         <div class="grid lg:grid-cols-12">
-          <div class="lg:col-span-5 relative min-h-[260px]">
-            <img src="${info.image}" alt="${info.title}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-cai-navy/70 via-transparent to-transparent"></div>
-            <span class="absolute bottom-4 left-4 bg-amber-400 text-cai-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full">
-              ${info.badge}
-            </span>
+          <div class="lg:col-span-4 bg-gradient-to-br from-cai-navy to-cai-blue text-white p-8 flex flex-col justify-between">
+            <div class="w-14 h-14 rounded-2xl bg-white/15 text-amber-300 flex items-center justify-center text-2xl">
+              <i class="fa-solid ${info.icon}"></i>
+            </div>
+            <div class="mt-8">
+              <span class="inline-block bg-amber-400 text-cai-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full">
+                ${info.badge}
+              </span>
+              <h4 class="font-display font-extrabold text-xl mt-3">Año Lectivo 2027</h4>
+              <p class="text-xs text-slate-200 mt-1">Inscripciones abiertas en Km 67 Calle Bypass, Santa Ana.</p>
+            </div>
           </div>
-          <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+          <div class="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between">
             <div>
               <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-cai-navy">${info.title}</h3>
               <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">${info.description}</p>
@@ -1283,7 +1291,7 @@
     }
 
     // ==========================================
-    // 5. MODALS (ADMISSION + FIREBASE SAVE + NEWS)
+    // 5. MODALS (ADMISSION + NEWS)
     // ==========================================
     function openAdmissionModal(preselect = '') {
       document.getElementById('admission-modal').classList.remove('hidden');
@@ -1311,7 +1319,7 @@
       const line = document.getElementById('adm-line').value;
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Guardando solicitud...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Guardando en base de datos...</span>';
 
       try {
         if (window.saveLeadToFirebase) {
@@ -1324,7 +1332,7 @@
           });
         }
       } catch (err) {
-        console.warn('No se pudo guardar en Firebase, redirigiendo a WhatsApp:', err);
+        console.warn('Error al guardar solicitud en Firebase:', err);
       }
 
       const message = `Hola *Colegio Amigos de Israel*, deseo solicitar información y cupo para el *Año Lectivo 2027*:%0A%0A` +
@@ -1341,7 +1349,13 @@
 
     function openNewsModal(idx) {
       const n = siteData.news[idx];
-      document.getElementById('news-modal-img').src = n.image;
+      const imgEl = document.getElementById('news-modal-img');
+      if (n.image) {
+        imgEl.src = n.image;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
       document.getElementById('news-modal-tag').textContent = `${n.tag} · ${n.date}`;
       document.getElementById('news-modal-title').textContent = n.title;
       document.getElementById('news-modal-body').textContent = n.fullText || n.excerpt;
@@ -1351,18 +1365,13 @@
       document.getElementById('news-modal').classList.add('hidden');
     }
 
-    // Mobile Menu Toggle
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
 
     // ==========================================
-    // 6. DIRECT ADMIN ACCESS & GITHUB API CMS
+    // 6. ADMIN PANEL & DIRECT DB IMAGE STORAGE
     // ==========================================
-    const DEFAULT_GH_OWNER = 'Colegio-amigos-de-Israel';
-    const DEFAULT_GH_REPO = 'Colegio-amigos-de-Israel.github.io';
-    const DEFAULT_GH_BRANCH = 'main';
-
     function openAdminAccess() {
       document.getElementById('admin-login-modal').classList.remove('hidden');
       document.getElementById('admin-user-input').value = '';
@@ -1397,9 +1406,11 @@
 
     function openCmsPanel() {
       document.getElementById('cms-panel-modal').classList.remove('hidden');
-      loadGitHubCredentialsToForm();
+      const creds = getAdminCredentials();
+      document.getElementById('cms-new-user').value = creds.user;
+      document.getElementById('cms-new-pass').value = creds.pass;
       populateCmsEditors();
-      switchCmsTab('github');
+      switchCmsTab('general');
       if (window.loadFirebaseLeads) window.loadFirebaseLeads();
     }
 
@@ -1429,67 +1440,16 @@
       }
     }
 
-    function getGitHubConfig() {
-      return {
-        owner: localStorage.getItem('cai_gh_owner') || DEFAULT_GH_OWNER,
-        repo: localStorage.getItem('cai_gh_repo') || DEFAULT_GH_REPO,
-        branch: localStorage.getItem('cai_gh_branch') || DEFAULT_GH_BRANCH,
-        token: localStorage.getItem('cai_gh_token') || ''
-      };
+    function saveAdminCredentialsOnly() {
+      const u = document.getElementById('cms-new-user').value.trim() || 'admin';
+      const p = document.getElementById('cms-new-pass').value.trim() || 'CAI2027%';
+      localStorage.setItem('cai_cms_user', u);
+      localStorage.setItem('cai_cms_pass', p);
+      showCmsStatus('Credenciales de acceso actualizadas.');
     }
 
-    function loadGitHubCredentialsToForm() {
-      const cfg = getGitHubConfig();
-      const creds = getAdminCredentials();
-      document.getElementById('gh-owner').value = cfg.owner;
-      document.getElementById('gh-repo').value = cfg.repo;
-      document.getElementById('gh-branch').value = cfg.branch;
-      document.getElementById('gh-token').value = cfg.token;
-      document.getElementById('cms-new-user').value = creds.user;
-      document.getElementById('cms-new-pass').value = creds.pass;
-    }
-
-    function saveGitHubCredentials() {
-      const owner = document.getElementById('gh-owner').value.trim() || DEFAULT_GH_OWNER;
-      const repo = document.getElementById('gh-repo').value.trim() || DEFAULT_GH_REPO;
-      const branch = document.getElementById('gh-branch').value.trim() || DEFAULT_GH_BRANCH;
-      const token = document.getElementById('gh-token').value.trim();
-      const newUser = document.getElementById('cms-new-user').value.trim() || 'admin';
-      const newPass = document.getElementById('cms-new-pass').value.trim() || 'CAI2027%';
-
-      localStorage.setItem('cai_gh_owner', owner);
-      localStorage.setItem('cai_gh_repo', repo);
-      localStorage.setItem('cai_gh_branch', branch);
-      localStorage.setItem('cai_gh_token', token);
-      localStorage.setItem('cai_cms_user', newUser);
-      localStorage.setItem('cai_cms_pass', newPass);
-      showCmsStatus('Credenciales de GitHub y acceso administrativo guardados en este navegador.');
-    }
-
-    async function testGitHubConnection() {
-      saveGitHubCredentials();
-      const cfg = getGitHubConfig();
-      if (!cfg.token) {
-        showCmsStatus('Por favor pega tu Personal Access Token (ghp_...) primero.', true);
-        return;
-      }
-      showCmsStatus('Verificando conexión con GitHub...');
-      try {
-        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, {
-          headers: { Authorization: `token ${cfg.token}` }
-        });
-        if (res.ok) {
-          const repoInfo = await res.json();
-          showCmsStatus(`Conectado exitosamente a ${repoInfo.full_name} (Rama: ${cfg.branch}).`);
-        } else {
-          showCmsStatus(`Error de conexión (${res.status}). Verifica el Token y permisos 'repo'.`, true);
-        }
-      } catch (e) {
-        showCmsStatus('Error de red al contactar la API de GitHub.', true);
-      }
-    }
-
-    function compressImageToBase64(file, maxWidth = 1400, quality = 0.82) {
+    // Compress image to DataURL so it lives directly inside Firebase Realtime Database
+    function imageFileToDataUrl(file, maxWidth = 960, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1506,13 +1466,8 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            const isPng = file.type === 'image/png';
-            const mime = isPng ? 'image/png' : 'image/jpeg';
-            const dataUrl = canvas.toDataURL(mime, quality);
-            resolve({
-              base64: dataUrl.split(',')[1],
-              ext: isPng ? 'png' : 'jpg'
-            });
+            const isPng = file.type === 'image/png' && maxWidth <= 320;
+            resolve(canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', quality));
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -1522,83 +1477,55 @@
       });
     }
 
-    async function uploadFileToGitHubRepo(filePath, base64Content, commitMsg) {
-      const cfg = getGitHubConfig();
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        throw new Error('Configura tu Token de GitHub en la pestaña 1 primero.');
-      }
-
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`;
-      let sha = null;
-
-      const checkRes = await fetch(`${apiUrl}?ref=${cfg.branch}`, {
-        headers: { Authorization: `token ${cfg.token}` }
-      });
-      if (checkRes.ok) {
-        const existing = await checkRes.json();
-        sha = existing.sha;
-      }
-
-      const body = {
-        message: commitMsg,
-        content: base64Content,
-        branch: cfg.branch
-      };
-      if (sha) body.sha = sha;
-
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers: {
-          Authorization: `token ${cfg.token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-
-      if (!putRes.ok) {
-        const errData = await putRes.json();
-        throw new Error(errData.message || 'Error al subir archivo a GitHub');
-      }
-
-      return `${filePath}?v=${Date.now()}`;
-    }
-
-    async function handleImageUpload(event, targetType, index = 0) {
+    async function handleImageUploadToDB(event, targetType, index = 0) {
       const file = event.target.files[0];
       if (!file) return;
 
-      showCmsStatus(`Optimizando y subiendo "${file.name}" a GitHub...`);
+      showCmsStatus(`Procesando "${file.name}" para guardar en la base de datos...`);
       try {
-        const { base64, ext } = await compressImageToBase64(file, targetType === 'logo' ? 500 : 1400, 0.84);
-        const safeName = `${targetType}-${Date.now()}.${ext}`;
-        const repoPath = `assets/img/${safeName}`;
-        const relativeUrl = await uploadFileToGitHubRepo(repoPath, base64, `Subir imagen ${safeName} desde CMS CAI`);
-
+        let dataUrl = '';
         if (targetType === 'logo') {
-          siteData.logoUrl = relativeUrl;
-          document.getElementById('edit-logo-url').value = relativeUrl;
-        } else if (targetType === 'slide') {
-          siteData.slides[index].image = relativeUrl;
-          populateCmsEditors();
-        } else if (targetType === 'news') {
-          siteData.news[index].image = relativeUrl;
-          populateCmsEditors();
+          dataUrl = await imageFileToDataUrl(file, 260, 0.85);
+          siteData.logoUrl = dataUrl;
         } else if (targetType === 'authority') {
-          siteData.authorities[index].photo = relativeUrl;
-          populateCmsEditors();
+          dataUrl = await imageFileToDataUrl(file, 300, 0.78);
+          siteData.authorities[index].photo = dataUrl;
+        } else if (targetType === 'slide') {
+          dataUrl = await imageFileToDataUrl(file, 1100, 0.72);
+          siteData.slides[index].image = dataUrl;
+        } else if (targetType === 'news') {
+          dataUrl = await imageFileToDataUrl(file, 800, 0.72);
+          siteData.news[index].image = dataUrl;
         }
 
         renderAll();
-        showCmsStatus(`Imagen guardada en GitHub (${repoPath}). Recuerda presionar "Publicar Cambios en GitHub" para fijar los textos.`);
+        populateCmsEditors();
+        if (window.saveSiteConfigToDB) {
+          await window.saveSiteConfigToDB(siteData);
+          localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
+          showCmsStatus('¡Imagen guardada directamente en la base de datos de la página!');
+        } else {
+          localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
+          showCmsStatus('Imagen cargada localmente. Presiona "Guardar Todo en Base de Datos".');
+        }
       } catch (err) {
-        showCmsStatus(err.message, true);
+        showCmsStatus('No se pudo procesar la imagen. Intenta con otra fotografía.', true);
       }
+    }
+
+    function clearImageField(targetType, index = 0) {
+      if (targetType === 'logo') siteData.logoUrl = '';
+      else if (targetType === 'authority') siteData.authorities[index].photo = '';
+      else if (targetType === 'slide') siteData.slides[index].image = '';
+      else if (targetType === 'news') siteData.news[index].image = '';
+      renderAll();
+      populateCmsEditors();
+      showCmsStatus('Imagen removida. Presiona "Guardar Todo en Base de Datos" para confirmar.');
     }
 
     function populateCmsEditors() {
       document.getElementById('edit-school-name').value = siteData.schoolName;
       document.getElementById('edit-school-sub').value = siteData.schoolSub;
-      document.getElementById('edit-logo-url').value = siteData.logoUrl;
       document.getElementById('edit-topbar-badge').value = siteData.topbarBadge;
       document.getElementById('edit-wa-1').value = siteData.wa1;
       document.getElementById('edit-wa-2').value = siteData.wa2;
@@ -1606,17 +1533,31 @@
       document.getElementById('edit-mission').value = siteData.mission;
       document.getElementById('edit-vision').value = siteData.vision;
 
+      const logoThumb = document.getElementById('preview-logo-thumb');
+      const logoStatus = document.getElementById('status-logo-img');
+      if (siteData.logoUrl) {
+        logoThumb.src = siteData.logoUrl;
+        logoThumb.classList.remove('hidden');
+        logoStatus.textContent = 'Imagen guardada en base de datos';
+      } else {
+        logoThumb.classList.add('hidden');
+        logoStatus.textContent = 'Sin imagen cargada (usando insignia CAI)';
+      }
+
       document.getElementById('cms-authorities-editor').innerHTML = siteData.authorities.map((a, idx) => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
           <input id="auth-role-${idx}" type="text" value="${a.role}" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold" placeholder="Cargo" />
           <input id="auth-name-${idx}" type="text" value="${a.name}" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" placeholder="Nombre" />
           <textarea id="auth-desc-${idx}" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">${a.desc}</textarea>
-          <div class="flex items-center gap-2">
-            <input id="auth-photo-${idx}" type="text" value="${a.photo || ''}" placeholder="URL foto (opcional)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs" />
-            <label class="cursor-pointer bg-cai-blue text-white px-3 py-1.5 rounded-lg text-xs font-bold">
-              Subir Foto
-              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'authority', ${idx})" />
-            </label>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] text-slate-500">${a.photo ? 'Foto guardada en BD' : 'Usando iniciales'}</span>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer bg-cai-blue text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                Subir Foto a BD
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUploadToDB(event, 'authority', ${idx})" />
+              </label>
+              ${a.photo ? `<button type="button" onclick="clearImageField('authority', ${idx})" class="text-xs text-rose-600 font-bold">Quitar</button>` : ''}
+            </div>
           </div>
         </div>
       `).join('');
@@ -1625,18 +1566,21 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
           <div class="flex justify-between items-center">
             <span class="text-xs font-extrabold text-cai-navy uppercase">Slide #${idx + 1}</span>
-            ${siteData.slides.length > 1 ? `<button onclick="removeHeroSlide(${idx})" class="text-xs text-rose-600 font-bold">Eliminar</button>` : ''}
+            ${siteData.slides.length > 1 ? `<button type="button" onclick="removeHeroSlide(${idx})" class="text-xs text-rose-600 font-bold">Eliminar</button>` : ''}
           </div>
           <div class="grid sm:grid-cols-2 gap-3">
             <input id="slide-badge-${idx}" type="text" value="${s.badge}" class="px-3 py-2 rounded-xl border border-slate-200 text-xs" placeholder="Etiqueta superior" />
             <input id="slide-title-${idx}" type="text" value="${s.title}" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" placeholder="Título principal" />
             <textarea id="slide-sub-${idx}" rows="2" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs">${s.subtitle}</textarea>
-            <div class="sm:col-span-2 flex items-center gap-2">
-              <input id="slide-img-${idx}" type="text" value="${s.image}" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" placeholder="Ruta imagen en GitHub o URL" />
-              <label class="cursor-pointer bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-cai-navy shrink-0">
-                <i class="fa-solid fa-upload mr-1"></i> Subir a GitHub
-                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'slide', ${idx})" />
-              </label>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+              <span class="text-xs text-slate-600">${s.image ? 'Imagen guardada en la base de datos' : 'Fondo institucional degradado activo'}</span>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                  <i class="fa-solid fa-upload mr-1"></i> Subir Imagen a BD
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUploadToDB(event, 'slide', ${idx})" />
+                </label>
+                ${s.image ? `<button type="button" onclick="clearImageField('slide', ${idx})" class="text-xs text-rose-600 font-bold px-2">Quitar</button>` : ''}
+              </div>
             </div>
           </div>
         </div>
@@ -1646,7 +1590,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex justify-between items-center">
             <span class="text-xs font-extrabold text-cai-navy uppercase">Noticia #${idx + 1}</span>
-            <button onclick="removeNewsItem(${idx})" class="text-xs text-rose-600 font-bold">Eliminar</button>
+            <button type="button" onclick="removeNewsItem(${idx})" class="text-xs text-rose-600 font-bold">Eliminar</button>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <input id="news-tag-${idx}" type="text" value="${n.tag}" class="px-3 py-2 rounded-xl border border-slate-200 text-xs" placeholder="Categoría" />
@@ -1654,12 +1598,15 @@
             <input id="news-title-${idx}" type="text" value="${n.title}" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" placeholder="Titular" />
             <textarea id="news-excerpt-${idx}" rows="2" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" placeholder="Resumen">${n.excerpt}</textarea>
             <textarea id="news-full-${idx}" rows="2" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" placeholder="Texto completo modal">${n.fullText || n.excerpt}</textarea>
-            <div class="sm:col-span-2 flex items-center gap-2">
-              <input id="news-img-${idx}" type="text" value="${n.image}" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-              <label class="cursor-pointer bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
-                <i class="fa-solid fa-upload mr-1"></i> Subir Foto
-                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'news', ${idx})" />
-              </label>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+              <span class="text-xs text-slate-600">${n.image ? 'Fotografía guardada en la base de datos' : 'Sin fotografía (ícono institucional)'}</span>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                  <i class="fa-solid fa-upload mr-1"></i> Subir Foto a BD
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUploadToDB(event, 'news', ${idx})" />
+                </label>
+                ${n.image ? `<button type="button" onclick="clearImageField('news', ${idx})" class="text-xs text-rose-600 font-bold px-2">Quitar</button>` : ''}
+              </div>
             </div>
           </div>
         </div>
@@ -1669,7 +1616,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="flex justify-between">
             <span class="text-xs font-bold text-cai-navy">Evento #${idx + 1}</span>
-            <button onclick="removeAgendaItem(${idx})" class="text-xs text-rose-600 font-bold">Quitar</button>
+            <button type="button" onclick="removeAgendaItem(${idx})" class="text-xs text-rose-600 font-bold">Quitar</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="ag-day-${idx}" type="text" value="${ag.day}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold" />
@@ -1681,47 +1628,69 @@
       `).join('');
     }
 
-    function applyGeneralEdits() {
-      siteData.schoolName = document.getElementById('edit-school-name').value;
-      siteData.schoolSub = document.getElementById('edit-school-sub').value;
-      siteData.logoUrl = document.getElementById('edit-logo-url').value;
-      siteData.topbarBadge = document.getElementById('edit-topbar-badge').value;
-      siteData.wa1 = document.getElementById('edit-wa-1').value.replace(/\D/g, '');
-      siteData.wa2 = document.getElementById('edit-wa-2').value.replace(/\D/g, '');
-      siteData.address = document.getElementById('edit-address').value;
-      siteData.mission = document.getElementById('edit-mission').value;
-      siteData.vision = document.getElementById('edit-vision').value;
+    function collectFormDataIntoSiteData() {
+      if (!document.getElementById('cms-view-general').classList.contains('hidden')) {
+        siteData.schoolName = document.getElementById('edit-school-name').value;
+        siteData.schoolSub = document.getElementById('edit-school-sub').value;
+        siteData.topbarBadge = document.getElementById('edit-topbar-badge').value;
+        siteData.wa1 = document.getElementById('edit-wa-1').value.replace(/\D/g, '');
+        siteData.wa2 = document.getElementById('edit-wa-2').value.replace(/\D/g, '');
+        siteData.address = document.getElementById('edit-address').value;
+        siteData.mission = document.getElementById('edit-mission').value;
+        siteData.vision = document.getElementById('edit-vision').value;
+        siteData.authorities.forEach((a, idx) => {
+          const roleEl = document.getElementById(`auth-role-${idx}`);
+          if (roleEl) {
+            a.role = roleEl.value;
+            a.name = document.getElementById(`auth-name-${idx}`).value;
+            a.desc = document.getElementById(`auth-desc-${idx}`).value;
+          }
+        });
+      }
 
-      siteData.authorities.forEach((a, idx) => {
-        a.role = document.getElementById(`auth-role-${idx}`).value;
-        a.name = document.getElementById(`auth-name-${idx}`).value;
-        a.desc = document.getElementById(`auth-desc-${idx}`).value;
-        a.photo = document.getElementById(`auth-photo-${idx}`).value;
-      });
+      if (!document.getElementById('cms-view-hero').classList.contains('hidden')) {
+        siteData.slides.forEach((s, idx) => {
+          const badgeEl = document.getElementById(`slide-badge-${idx}`);
+          if (badgeEl) {
+            s.badge = badgeEl.value;
+            s.title = document.getElementById(`slide-title-${idx}`).value;
+            s.subtitle = document.getElementById(`slide-sub-${idx}`).value;
+          }
+        });
+      }
 
-      renderAll();
-      showCmsStatus('Vista previa actualizada. Haz clic en "Publicar Cambios en GitHub" para guardar.');
-    }
-
-    function applyHeroEdits() {
-      siteData.slides.forEach((s, idx) => {
-        s.badge = document.getElementById(`slide-badge-${idx}`).value;
-        s.title = document.getElementById(`slide-title-${idx}`).value;
-        s.subtitle = document.getElementById(`slide-sub-${idx}`).value;
-        s.image = document.getElementById(`slide-img-${idx}`).value;
-      });
-      renderAll();
-      showCmsStatus('Carrusel actualizado en vista previa.');
+      if (!document.getElementById('cms-view-news').classList.contains('hidden')) {
+        siteData.news.forEach((n, idx) => {
+          const tagEl = document.getElementById(`news-tag-${idx}`);
+          if (tagEl) {
+            n.tag = tagEl.value;
+            n.date = document.getElementById(`news-date-${idx}`).value;
+            n.title = document.getElementById(`news-title-${idx}`).value;
+            n.excerpt = document.getElementById(`news-excerpt-${idx}`).value;
+            n.fullText = document.getElementById(`news-full-${idx}`).value;
+          }
+        });
+        siteData.agenda.forEach((ag, idx) => {
+          const dayEl = document.getElementById(`ag-day-${idx}`);
+          if (dayEl) {
+            ag.day = dayEl.value;
+            ag.category = document.getElementById(`ag-cat-${idx}`).value;
+            ag.title = document.getElementById(`ag-title-${idx}`).value;
+            ag.detail = document.getElementById(`ag-detail-${idx}`).value;
+          }
+        });
+      }
     }
 
     function addHeroSlide() {
+      collectFormDataIntoSiteData();
       siteData.slides.push({
         badge: "Año Lectivo 2027",
         title: "Nuevo Banner Institucional CAI",
         subtitle: "Descripción breve de la actividad o convocatoria.",
         ctaPrimary: "Reservar Cupo 2027",
         ctaSecondary: "Más Información",
-        image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80"
+        image: ""
       });
       populateCmsEditors();
       renderAll();
@@ -1734,33 +1703,15 @@
       renderAll();
     }
 
-    function applyNewsAndAgendaEdits() {
-      siteData.news.forEach((n, idx) => {
-        n.tag = document.getElementById(`news-tag-${idx}`).value;
-        n.date = document.getElementById(`news-date-${idx}`).value;
-        n.title = document.getElementById(`news-title-${idx}`).value;
-        n.excerpt = document.getElementById(`news-excerpt-${idx}`).value;
-        n.fullText = document.getElementById(`news-full-${idx}`).value;
-        n.image = document.getElementById(`news-img-${idx}`).value;
-      });
-      siteData.agenda.forEach((ag, idx) => {
-        ag.day = document.getElementById(`ag-day-${idx}`).value;
-        ag.category = document.getElementById(`ag-cat-${idx}`).value;
-        ag.title = document.getElementById(`ag-title-${idx}`).value;
-        ag.detail = document.getElementById(`ag-detail-${idx}`).value;
-      });
-      renderAll();
-      showCmsStatus('Noticias y agenda aplicadas en vista previa.');
-    }
-
     function addNewsItem() {
+      collectFormDataIntoSiteData();
       siteData.news.unshift({
         tag: "Comunidad CAI",
         date: "2027",
         title: "Nueva Publicación Institucional",
         excerpt: "Resumen corto de la noticia para la tarjeta principal.",
         fullText: "Contenido completo de la noticia que se mostrará al hacer clic en Leer nota completa.",
-        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
+        image: ""
       });
       populateCmsEditors();
       renderAll();
@@ -1773,6 +1724,7 @@
     }
 
     function addAgendaItem() {
+      collectFormDataIntoSiteData();
       siteData.agenda.push({
         day: "ABRIL",
         category: "Actividad",
@@ -1789,33 +1741,34 @@
       renderAll();
     }
 
-    async function publishToGitHub() {
-      if (!document.getElementById('cms-view-general').classList.contains('hidden')) applyGeneralEdits();
-      if (!document.getElementById('cms-view-hero').classList.contains('hidden')) applyHeroEdits();
-      if (!document.getElementById('cms-view-news').classList.contains('hidden')) applyNewsAndAgendaEdits();
+    async function publishToDatabase() {
+      collectFormDataIntoSiteData();
+      renderAll();
 
       const btn = document.getElementById('cms-publish-btn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Publicando en GitHub...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Guardando...</span>';
 
       try {
-        const jsonString = JSON.stringify(siteData, null, 2);
-        const base64Json = btoa(unescape(encodeURIComponent(jsonString)));
-        await uploadFileToGitHubRepo('data/site-config.json', base64Json, 'Actualizar configuración del portal Colegio Amigos de Israel');
-        localStorage.setItem('cai_site_cache', jsonString);
-        showCmsStatus('¡Publicado con éxito en GitHub! Los cambios estarán visibles para todos en unos segundos.');
+        localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
+        if (window.saveSiteConfigToDB) {
+          await window.saveSiteConfigToDB(siteData);
+          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios e imágenes ya están en vivo.');
+        } else {
+          showCmsStatus('Guardado en caché local. Verifica la conexión a Firebase.');
+        }
       } catch (err) {
-        showCmsStatus(`No se pudo publicar: ${err.message}`, true);
+        showCmsStatus(`Error al guardar en base de datos: ${err.message}`, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-brands fa-github text-base"></i> <span>Publicar Cambios en GitHub</span>';
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span>Guardar Todo en Base de Datos</span>';
       }
     }
 
     // Initialize Page
     selectLevel('parvularia');
-    loadRemoteSiteConfig();
-    slideInterval = setInterval(nextSlide, 6500);
+    initSiteData();
+    setInterval(nextSlide, 6500);
   </script>
 </body>
 </html>
