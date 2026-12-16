@@ -20,13 +20,13 @@
           },
           colors: {
             cai: {
-              navy: '#0A2540',
-              blue: '#0052CC',
-              electric: '#1A73E8',
-              light: '#EBF3FE',
-              gold: '#F59E0B',
-              goldHover: '#D97706',
-              slate: '#F8FAFC'
+              navy: '#1B3B2B',      /* Verde Musgo Profundo */
+              blue: '#2E6F40',      /* Verde Musgo Institucional */
+              electric: '#3D8B52',  /* Verde Musgo Medio */
+              light: '#EBF5EE',     /* Verde Musgo Muy Suave */
+              gold: '#FACC15',      /* Amarillo Institucional */
+              goldHover: '#EAB308', /* Amarillo Intenso Hover */
+              slate: '#F7FAF8'      /* Blanco Cálido Verdoso */
             }
           }
         }
@@ -53,10 +53,10 @@
     }
     .card-hover:hover {
       transform: translateY(-5px);
-      box-shadow: 0 20px 25px -5px rgba(10, 37, 64, 0.1), 0 8px 10px -6px rgba(10, 37, 64, 0.05);
+      box-shadow: 0 20px 25px -5px rgba(27, 59, 43, 0.12), 0 8px 10px -6px rgba(27, 59, 43, 0.06);
     }
     .cms-tab-active {
-      background-color: #0052CC;
+      background-color: #2E6F40;
       color: #ffffff;
     }
   </style>
@@ -67,23 +67,23 @@
   <div class="bg-cai-navy text-white text-xs border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
       <div class="flex items-center space-x-4 overflow-x-auto whitespace-nowrap">
-        <span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="inline-flex items-center gap-1.5 text-cai-gold font-semibold">
+          <span class="w-2 h-2 rounded-full bg-cai-gold animate-pulse"></span>
           <span id="ui-topbar-badge">Matrícula Abierta 2027</span>
         </span>
         <span class="hidden md:inline text-white/30">|</span>
-        <span id="ui-topbar-address" class="hidden md:inline text-slate-300">
-          <i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> Km 67 Calle Bypass, Carretera a Metapán, Santa Ana
+        <span id="ui-topbar-address" class="hidden md:inline text-emerald-100">
+          <i class="fa-solid fa-location-dot text-cai-gold mr-1"></i> Km 67 Calle Bypass, Carretera a Metapán, Santa Ana
         </span>
       </div>
       <div class="flex items-center space-x-4">
-        <a id="ui-topbar-phone" href="tel:+50379684174" class="hover:text-amber-300 transition hidden sm:inline-flex items-center gap-1">
+        <a id="ui-topbar-phone" href="tel:+50379684174" class="hover:text-cai-gold transition hidden sm:inline-flex items-center gap-1">
           <i class="fa-solid fa-phone"></i> (+503) 7968-4174
         </a>
-        <a href="#portal-servicios" class="hover:text-amber-300 transition">Servicios</a>
-        <a href="#noticias" class="hover:text-amber-300 transition">Noticias</a>
-        <a href="#agenda" class="hover:text-amber-300 transition">Agenda</a>
-        <button onclick="openAdmissionModal()" class="bg-cai-gold hover:bg-cai-goldHover text-cai-navy font-bold px-3 py-1 rounded text-[11px] uppercase tracking-wider transition">
+        <a href="#portal-servicios" class="hover:text-cai-gold transition">Servicios</a>
+        <a href="#noticias" class="hover:text-cai-gold transition">Noticias</a>
+        <a href="#agenda" class="hover:text-cai-gold transition">Agenda</a>
+        <button onclick="openAdmissionModal()" class="bg-cai-gold hover:bg-cai-goldHover text-cai-navy font-extrabold px-3 py-1 rounded text-[11px] uppercase tracking-wider transition">
           Nuevo Ingreso 2027
         </button>
       </div>
@@ -91,20 +91,20 @@
   </div>
 
   <!-- MAIN STICKY NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <!-- Brand Logo -->
         <a href="#inicio" class="flex items-center gap-3.5 group">
-          <div class="w-12 h-12 rounded-xl bg-cai-light border border-cai-blue/20 flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition">
+          <div class="w-12 h-12 rounded-xl bg-cai-light border-2 border-cai-gold flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition">
             <img id="ui-logo-img" src="" alt="Escudo Colegio Amigos de Israel" class="w-10 h-10 object-contain hidden" />
-            <div id="ui-logo-fallback" class="w-full h-full bg-cai-blue text-white font-display font-black text-base flex items-center justify-center">CAI</div>
+            <div id="ui-logo-fallback" class="w-full h-full bg-cai-blue text-cai-gold font-display font-black text-base flex items-center justify-center">CAI</div>
           </div>
           <div>
             <span id="ui-school-name" class="block font-display font-extrabold text-cai-navy text-base sm:text-lg leading-tight tracking-tight">
               COLEGIO AMIGOS DE ISRAEL
             </span>
-            <span id="ui-school-sub" class="block text-[11px] font-semibold text-cai-blue uppercase tracking-widest">
+            <span id="ui-school-sub" class="block text-[11px] font-bold text-cai-blue uppercase tracking-widest">
               Santa Ana · Educación con Valores
             </span>
           </div>
@@ -113,7 +113,7 @@
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center space-x-1">
           <div class="relative dropdown">
-            <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light/60 inline-flex items-center gap-1.5 transition">
+            <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light inline-flex items-center gap-1.5 transition">
               Institucional <i class="fa-solid fa-chevron-down text-[10px]"></i>
             </button>
             <div class="dropdown-menu absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
@@ -124,7 +124,7 @@
           </div>
 
           <div class="relative dropdown">
-            <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light/60 inline-flex items-center gap-1.5 transition">
+            <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light inline-flex items-center gap-1.5 transition">
               Oferta Educativa <i class="fa-solid fa-chevron-down text-[10px]"></i>
             </button>
             <div class="dropdown-menu absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">
@@ -134,24 +134,24 @@
             </div>
           </div>
 
-          <a href="#portal-servicios" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light/60 transition">
+          <a href="#portal-servicios" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light transition">
             Servicios Digitales
           </a>
-          <a href="#vida-estudiantil" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light/60 transition">
+          <a href="#vida-estudiantil" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light transition">
             Talleres y Proyectos
           </a>
-          <a href="#ubicacion" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light/60 transition">
+          <a href="#ubicacion" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-cai-blue hover:bg-cai-light transition">
             Contacto
           </a>
         </nav>
 
         <!-- CTA & Mobile Toggle -->
         <div class="flex items-center gap-2.5">
-          <button onclick="openAdmissionModal()" class="hidden sm:inline-flex items-center gap-2 bg-cai-blue hover:bg-cai-navy text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-cai-blue/20 transition">
+          <button onclick="openAdmissionModal()" class="hidden sm:inline-flex items-center gap-2 bg-cai-blue hover:bg-cai-navy text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-cai-blue/25 border-b-2 border-cai-gold transition">
             <span>Admisiones 2027</span>
-            <i class="fa-solid fa-arrow-right text-xs"></i>
+            <i class="fa-solid fa-arrow-right text-xs text-cai-gold"></i>
           </button>
-          <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-cai-navy hover:bg-slate-100 focus:outline-none" aria-label="Abrir menú">
+          <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-cai-navy hover:bg-cai-light focus:outline-none" aria-label="Abrir menú">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
@@ -167,7 +167,7 @@
       <a href="#agenda" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-cai-light">Agenda Escolar</a>
       <a href="#ubicacion" class="block px-3 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-cai-light">Ubicación y Contacto</a>
       <div class="pt-2">
-        <button onclick="openAdmissionModal()" class="w-full bg-cai-gold text-cai-navy font-bold py-3 rounded-xl text-center shadow">
+        <button onclick="openAdmissionModal()" class="w-full bg-cai-gold text-cai-navy font-extrabold py-3 rounded-xl text-center shadow">
           Solicitar Cupo 2027
         </button>
       </div>
@@ -182,10 +182,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <div id="hero-dots-container" class="flex items-center gap-2.5"></div>
         <div class="flex items-center gap-2">
-          <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur flex items-center justify-center transition" aria-label="Anterior">
+          <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-cai-gold hover:text-cai-navy text-white backdrop-blur flex items-center justify-center transition" aria-label="Anterior">
             <i class="fa-solid fa-chevron-left text-sm"></i>
           </button>
-          <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur flex items-center justify-center transition" aria-label="Siguiente">
+          <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-cai-gold hover:text-cai-navy text-white backdrop-blur flex items-center justify-center transition" aria-label="Siguiente">
             <i class="fa-solid fa-chevron-right text-sm"></i>
           </button>
         </div>
@@ -195,7 +195,7 @@
 
   <!-- INSTITUTIONAL METRICS BAR -->
   <section class="relative z-30 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div id="ui-metrics-grid" class="bg-white rounded-2xl shadow-xl border border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"></div>
+    <div id="ui-metrics-grid" class="bg-white rounded-2xl shadow-xl border-t-4 border-cai-gold border-x border-b border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"></div>
   </section>
 
   <!-- QUICK DIGITAL SERVICES PORTAL -->
@@ -226,55 +226,55 @@
         <button id="tab-parvularia" onclick="selectLevel('parvularia')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-blue text-white shadow-md">
           <i class="fa-solid fa-shapes mr-2"></i>Educación Parvularia
         </button>
-        <button id="tab-basica" onclick="selectLevel('basica')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button id="tab-basica" onclick="selectLevel('basica')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-light text-cai-navy hover:bg-emerald-100">
           <i class="fa-solid fa-book-open mr-2"></i>Educación Básica (1° a 9°)
         </button>
-        <button id="tab-bachillerato" onclick="selectLevel('bachillerato')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button id="tab-bachillerato" onclick="selectLevel('bachillerato')" class="level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-light text-cai-navy hover:bg-emerald-100">
           <i class="fa-solid fa-user-graduate mr-2"></i>Bachillerato General
         </button>
       </div>
 
-      <div id="level-detail-card" class="bg-cai-slate rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm"></div>
+      <div id="level-detail-card" class="bg-cai-slate rounded-3xl border border-emerald-900/10 overflow-hidden shadow-sm"></div>
     </div>
   </section>
 
   <!-- INSTITUTIONAL IDENTITY & AUTHORITIES -->
   <section id="identidad" class="py-16 sm:py-24 bg-cai-navy text-white relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-cai-blue/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-cai-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <span class="inline-block bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
+          <span class="inline-block bg-cai-gold/20 border border-cai-gold/40 text-cai-gold text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
             Identidad Institucional
           </span>
           <h2 id="ui-identity-title" class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
             Educando la mente y fortaleciendo el espíritu en Santa Ana
           </h2>
-          <p id="ui-identity-desc" class="text-slate-300 leading-relaxed text-base">
+          <p id="ui-identity-desc" class="text-emerald-100/90 leading-relaxed text-base">
             El Colegio Amigos de Israel nació con el propósito de brindar a las familias santanecas una alternativa educativa de excelencia académica cimentada en principios bíblicos, disciplina formativa y visión de futuro.
           </p>
 
           <div class="grid sm:grid-cols-2 gap-5 pt-2">
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-3">
+            <div class="bg-white/5 border border-cai-gold/25 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-cai-gold text-cai-navy flex items-center justify-center mb-3">
                 <i class="fa-solid fa-bullseye"></i>
               </div>
               <h3 class="font-display font-bold text-lg text-white">Misión</h3>
-              <p id="ui-mission-text" class="text-sm text-slate-300 mt-1.5 leading-relaxed">Formar estudiantes íntegros con sólidas competencias académicas, tecnológicas y espirituales, capaces de servir y transformar positivamente su comunidad.</p>
+              <p id="ui-mission-text" class="text-sm text-emerald-100/85 mt-1.5 leading-relaxed">Formar estudiantes íntegros con sólidas competencias académicas, tecnológicas y espirituales, capaces de servir y transformar positivamente su comunidad.</p>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
-              <div class="w-10 h-10 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center mb-3">
+            <div class="bg-white/5 border border-cai-gold/25 rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-cai-electric text-white flex items-center justify-center mb-3">
                 <i class="fa-solid fa-eye"></i>
               </div>
               <h3 class="font-display font-bold text-lg text-white">Visión</h3>
-              <p id="ui-vision-text" class="text-sm text-slate-300 mt-1.5 leading-relaxed">Ser una institución educativa referente en el occidente de El Salvador por su innovación pedagógica, calidez humana y liderazgo cristiano.</p>
+              <p id="ui-vision-text" class="text-sm text-emerald-100/85 mt-1.5 leading-relaxed">Ser una institución educativa referente en el occidente de El Salvador por su innovación pedagógica, calidez humana y liderazgo cristiano.</p>
             </div>
           </div>
         </div>
 
         <!-- Authorities Card -->
         <div id="autoridades" class="lg:col-span-5">
-          <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 shadow-2xl">
+          <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 shadow-2xl border-t-4 border-cai-gold">
             <span class="text-xs font-extrabold uppercase tracking-widest text-cai-blue">Liderazgo Institucional</span>
             <h3 class="font-display text-2xl font-extrabold text-cai-navy mt-1 mb-6">Dirección y Administración</h3>
 
@@ -316,7 +316,7 @@
           <span class="text-xs font-extrabold uppercase tracking-widest text-cai-blue">Calendario Institucional</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cai-navy mt-1">Próximas Fechas Clave 2027</h2>
         </div>
-        <span class="inline-flex items-center gap-2 text-xs font-bold bg-cai-light text-cai-blue px-4 py-2 rounded-full">
+        <span class="inline-flex items-center gap-2 text-xs font-bold bg-cai-light text-cai-blue border border-cai-blue/20 px-4 py-2 rounded-full">
           <i class="fa-regular fa-calendar-check"></i> Año Lectivo 2027 · Santa Ana
         </span>
       </div>
@@ -326,10 +326,10 @@
   </section>
 
   <!-- LOCATION, TRANSPORT & CONTACT -->
-  <section id="ubicacion" class="py-16 sm:py-24 bg-cai-slate border-t border-slate-200/70">
+  <section id="ubicacion" class="py-16 sm:py-24 bg-cai-slate border-t border-emerald-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-sm border border-slate-200/70 flex flex-col justify-between">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-sm border border-emerald-900/10 flex flex-col justify-between">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-widest text-cai-blue">Campus Santa Ana</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cai-navy mt-1">Ubicación y Contacto Directo</h2>
@@ -347,7 +347,7 @@
               </div>
 
               <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
                   <i class="fa-solid fa-bus"></i>
                 </div>
                 <div>
@@ -357,7 +357,7 @@
               </div>
 
               <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <div class="w-10 h-10 rounded-xl bg-cai-light text-cai-blue flex items-center justify-center shrink-0 mt-0.5">
                   <i class="fa-brands fa-whatsapp text-lg"></i>
                 </div>
                 <div>
@@ -372,16 +372,16 @@
           </div>
 
           <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
-            <button onclick="openAdmissionModal()" class="flex-1 bg-cai-blue hover:bg-cai-navy text-white font-bold py-3 px-4 rounded-xl text-sm transition text-center">
+            <button onclick="openAdmissionModal()" class="flex-1 bg-cai-gold hover:bg-cai-goldHover text-cai-navy font-extrabold py-3 px-4 rounded-xl text-sm transition text-center shadow-sm">
               Pre-inscripción 2027
             </button>
-            <a id="ui-wa-btn-direct" href="https://wa.me/50379684174?text=Hola%20Colegio%20Amigos%20de%20Israel,%20deseo%20informaci%C3%B3n%20de%20matr%C3%ADcula%202027" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition text-center inline-flex items-center justify-center gap-2">
-              <i class="fa-brands fa-whatsapp text-base"></i> Escribir por WhatsApp
+            <a id="ui-wa-btn-direct" href="https://wa.me/50379684174?text=Hola%20Colegio%20Amigos%20de%20Israel,%20deseo%20informaci%C3%B3n%20de%20matr%C3%ADcula%202027" target="_blank" class="flex-1 bg-cai-blue hover:bg-cai-navy text-white font-bold py-3 px-4 rounded-xl text-sm transition text-center inline-flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-base text-cai-gold"></i> Escribir por WhatsApp
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 min-h-[380px] relative">
+        <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-sm border border-emerald-900/10 min-h-[380px] relative">
           <iframe
             id="ui-map-iframe"
             title="Mapa Colegio Amigos de Israel Santa Ana"
@@ -390,9 +390,9 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-          <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cai-navy/95 text-white px-4 py-3 rounded-2xl backdrop-blur shadow-lg text-xs">
-            <p class="font-bold text-amber-300">Colegio Amigos de Israel · Santa Ana</p>
-            <p class="text-slate-200 mt-0.5">Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)</p>
+          <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cai-navy/95 text-white px-4 py-3 rounded-2xl backdrop-blur shadow-lg text-xs border-l-4 border-cai-gold">
+            <p class="font-bold text-cai-gold">Colegio Amigos de Israel · Santa Ana</p>
+            <p class="text-emerald-100 mt-0.5">Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)</p>
           </div>
         </div>
       </div>
@@ -400,55 +400,55 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-cai-navy text-slate-300 pt-16 pb-10 border-t border-white/10">
+  <footer class="bg-cai-navy text-emerald-100/80 pt-16 pb-10 border-t-4 border-cai-gold">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-cai-blue text-white font-display font-black flex items-center justify-center">CAI</div>
+            <div class="w-10 h-10 rounded-xl bg-cai-blue border border-cai-gold text-cai-gold font-display font-black flex items-center justify-center">CAI</div>
             <span class="font-display font-extrabold text-white text-base">COLEGIO AMIGOS DE ISRAEL</span>
           </div>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <p class="text-sm text-emerald-100/70 leading-relaxed">
             Institución educativa cristiana dedicada a la formación integral de la niñez y juventud santaneca en Parvularia, Básica y Bachillerato.
           </p>
         </div>
 
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Oferta Educativa</h4>
+          <h4 class="font-display font-bold text-cai-gold text-sm uppercase tracking-wider mb-4">Oferta Educativa</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#oferta" onclick="selectLevel('parvularia')" class="hover:text-amber-300 transition">Educación Parvularia</a></li>
-            <li><a href="#oferta" onclick="selectLevel('basica')" class="hover:text-amber-300 transition">Educación Básica (1° a 9°)</a></li>
-            <li><a href="#oferta" onclick="selectLevel('bachillerato')" class="hover:text-amber-300 transition">Bachillerato General</a></li>
-            <li><button onclick="openAdmissionModal()" class="hover:text-amber-300 transition">Admisiones Nuevo Ingreso 2027</button></li>
+            <li><a href="#oferta" onclick="selectLevel('parvularia')" class="hover:text-cai-gold transition">Educación Parvularia</a></li>
+            <li><a href="#oferta" onclick="selectLevel('basica')" class="hover:text-cai-gold transition">Educación Básica (1° a 9°)</a></li>
+            <li><a href="#oferta" onclick="selectLevel('bachillerato')" class="hover:text-cai-gold transition">Bachillerato General</a></li>
+            <li><button onclick="openAdmissionModal()" class="hover:text-cai-gold transition">Admisiones Nuevo Ingreso 2027</button></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
+          <h4 class="font-display font-bold text-cai-gold text-sm uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#identidad" class="hover:text-amber-300 transition">Misión y Visión</a></li>
-            <li><a href="#autoridades" class="hover:text-amber-300 transition">Autoridades Institucionales</a></li>
-            <li><a href="#noticias" class="hover:text-amber-300 transition">Noticias y Talleres</a></li>
-            <li><a href="#agenda" class="hover:text-amber-300 transition">Agenda Escolar 2027</a></li>
+            <li><a href="#identidad" class="hover:text-cai-gold transition">Misión y Visión</a></li>
+            <li><a href="#autoridades" class="hover:text-cai-gold transition">Autoridades Institucionales</a></li>
+            <li><a href="#noticias" class="hover:text-cai-gold transition">Noticias y Talleres</a></li>
+            <li><a href="#agenda" class="hover:text-cai-gold transition">Agenda Escolar 2027</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contacto Santa Ana</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
-            <li><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>Km 67 Calle Bypass, Carretera a Metapán</li>
-            <li><i class="fa-solid fa-bus text-amber-400 mr-2"></i>Acceso Ruta 51F</li>
-            <li><i class="fa-solid fa-phone text-amber-400 mr-2"></i>(+503) 7968-4174</li>
-            <li><i class="fa-solid fa-phone text-amber-400 mr-2"></i>(+503) 6311-4444</li>
+          <h4 class="font-display font-bold text-cai-gold text-sm uppercase tracking-wider mb-4">Contacto Santa Ana</h4>
+          <ul class="space-y-2.5 text-sm text-emerald-100/75">
+            <li><i class="fa-solid fa-location-dot text-cai-gold mr-2"></i>Km 67 Calle Bypass, Carretera a Metapán</li>
+            <li><i class="fa-solid fa-bus text-cai-gold mr-2"></i>Acceso Ruta 51F</li>
+            <li><i class="fa-solid fa-phone text-cai-gold mr-2"></i>(+503) 7968-4174</li>
+            <li><i class="fa-solid fa-phone text-cai-gold mr-2"></i>(+503) 6311-4444</li>
           </ul>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
         <p>© Derechos Reservados <span id="footer-year">2027</span> · Colegio Amigos de Israel, Santa Ana, El Salvador.</p>
         <div class="flex items-center gap-4">
           <span>Formando generaciones con propósito y excelencia académica.</span>
-          <button onclick="openAdminAccess()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-amber-300 transition font-semibold border border-white/10 hover:border-amber-300/40 px-2.5 py-1 rounded-lg">
+          <button onclick="openAdminAccess()" class="inline-flex items-center gap-1.5 text-emerald-100 hover:text-cai-gold transition font-semibold border border-white/15 hover:border-cai-gold/50 px-2.5 py-1 rounded-lg">
             <i class="fa-solid fa-lock text-[10px]"></i> Admin
           </button>
         </div>
@@ -457,8 +457,8 @@
   </footer>
 
   <!-- ADMISSION 2027 MODAL -->
-  <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+  <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border-t-4 border-cai-gold">
       <button onclick="closeAdmissionModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -503,8 +503,8 @@
             <option value="50363114444">Admisiones Línea 2 — (+503) 6311-4444</option>
           </select>
         </div>
-        <button id="adm-submit-btn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-sm">
-          <i class="fa-brands fa-whatsapp text-lg"></i>
+        <button id="adm-submit-btn" type="submit" class="w-full bg-cai-blue hover:bg-cai-navy text-white font-bold py-3.5 rounded-xl shadow-lg shadow-cai-blue/20 transition flex items-center justify-center gap-2 text-sm">
+          <i class="fa-brands fa-whatsapp text-lg text-cai-gold"></i>
           <span>Registrar y Enviar por WhatsApp</span>
         </button>
       </form>
@@ -512,9 +512,9 @@
   </div>
 
   <!-- NEWS READER MODAL -->
-  <div id="news-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="news-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
-      <button onclick="closeNewsModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cai-navy/70 hover:bg-cai-navy text-white flex items-center justify-center transition">
+      <button onclick="closeNewsModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cai-navy/75 hover:bg-cai-navy text-white flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <img id="news-modal-img" src="" alt="Noticia CAI" class="w-full h-64 object-cover" />
@@ -531,11 +531,11 @@
 
   <!-- ADMIN LOGIN MODAL -->
   <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-cai-navy/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative border-t-4 border-cai-gold">
       <button onclick="closeAdminLogin()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <div class="w-12 h-12 rounded-2xl bg-cai-navy text-amber-400 flex items-center justify-center text-xl mb-4">
+      <div class="w-12 h-12 rounded-2xl bg-cai-navy text-cai-gold flex items-center justify-center text-xl mb-4">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="font-display text-xl font-extrabold text-cai-navy">Panel de Administración CAI</h3>
@@ -561,18 +561,18 @@
   <div id="cms-panel-modal" class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
     <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-4">
       <!-- CMS Header -->
-      <div class="bg-cai-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-cai-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b-2 border-cai-gold">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-400 text-cai-navy font-black flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl bg-cai-gold text-cai-navy font-black flex items-center justify-center">
             <i class="fa-solid fa-database"></i>
           </div>
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Base de Datos CAI</h3>
-            <p class="text-[11px] text-slate-300">Las imágenes y textos se guardan directo en Firebase Realtime Database</p>
+            <p class="text-[11px] text-emerald-100">Las imágenes y textos se guardan directo en Firebase Realtime Database</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="cms-publish-btn" onclick="publishToDatabase()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition">
+          <button id="cms-publish-btn" onclick="publishToDatabase()" class="bg-cai-gold hover:bg-cai-goldHover text-cai-navy font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition">
             <i class="fa-solid fa-cloud-arrow-up"></i>
             <span>Guardar Todo en Base de Datos</span>
           </button>
@@ -768,12 +768,10 @@
     const fbApp = initializeApp(firebaseConfig);
     const db = getDatabase(fbApp);
 
-    // Save full site data (including base64 images stored in DB)
     window.saveSiteConfigToDB = async (dataObj) => {
       await set(ref(db, 'portal_web/site_config'), dataObj);
     };
 
-    // Listen for live site data from Firebase Realtime Database
     window.subscribeSiteConfigFromDB = (onLoaded) => {
       const configRef = ref(db, 'portal_web/site_config');
       onValue(configRef, (snapshot) => {
@@ -783,14 +781,12 @@
       });
     };
 
-    // Save admission lead to Firebase Realtime Database
     window.saveLeadToFirebase = async (leadData) => {
       const leadsRef = ref(db, 'preinscripciones_2027');
       const newLeadRef = push(leadsRef);
       await set(newLeadRef, leadData);
     };
 
-    // Load admission leads
     window.loadFirebaseLeads = () => {
       const container = document.getElementById('firebase-leads-container');
       container.innerHTML = '<p class="text-xs text-slate-500">Consultando base de datos...</p>';
@@ -815,8 +811,8 @@
               <p class="text-[11px] text-slate-400 mt-0.5">Registrado: ${item.createdAt || ''}</p>
             </div>
             <div class="flex items-center gap-2">
-              <a href="https://wa.me/503${(item.phone || '').replace(/\D/g, '')}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1">
-                <i class="fa-brands fa-whatsapp"></i> Contactar
+              <a href="https://wa.me/503${(item.phone || '').replace(/\D/g, '')}" target="_blank" class="bg-cai-blue hover:bg-cai-navy text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1">
+                <i class="fa-brands fa-whatsapp text-cai-gold"></i> Contactar
               </a>
               <button onclick="deleteFirebaseLead('${id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-3 py-2 rounded-xl">
                 <i class="fa-solid fa-trash"></i>
@@ -836,7 +832,7 @@
 
   <script>
     // ==========================================
-    // 1. DEFAULT SITE DATA (NO EXTERNAL BROKEN HOSTS)
+    // 1. DEFAULT SITE DATA
     // ==========================================
     const DEFAULT_SITE_DATA = {
       schoolName: "COLEGIO AMIGOS DE ISRAEL",
@@ -882,12 +878,12 @@
         { value: "Ruta 51F", label: "Acceso Directo Calle Bypass", icon: "fa-bus" }
       ],
       services: [
-        { title: "Admisiones 2027", desc: "Pre-inscripción en línea", icon: "fa-user-plus", color: "bg-blue-600", action: "admission" },
-        { title: "Sistema de Notas CAI", desc: "Control académico 2027", icon: "fa-laptop-file", color: "bg-indigo-600", href: "#portal-servicios" },
+        { title: "Admisiones 2027", desc: "Pre-inscripción en línea", icon: "fa-user-plus", color: "bg-cai-blue", action: "admission" },
+        { title: "Sistema de Notas CAI", desc: "Control académico 2027", icon: "fa-laptop-file", color: "bg-cai-navy", href: "#portal-servicios" },
         { title: "Parvularia", desc: "Estimulación y valores", icon: "fa-shapes", color: "bg-amber-500", level: "parvularia" },
-        { title: "Educación Básica", desc: "1° a 9° Grado", icon: "fa-book-open-reader", color: "bg-sky-600", level: "basica" },
-        { title: "Bachillerato", desc: "Preparación superior", icon: "fa-award", color: "bg-emerald-600", level: "bachillerato" },
-        { title: "WhatsApp Directo", desc: "Atención inmediata", icon: "fa-brands fa-whatsapp", color: "bg-green-600", href: "https://wa.me/50379684174" }
+        { title: "Educación Básica", desc: "1° a 9° Grado", icon: "fa-book-open-reader", color: "bg-emerald-700", level: "basica" },
+        { title: "Bachillerato", desc: "Preparación superior", icon: "fa-award", color: "bg-teal-700", level: "bachillerato" },
+        { title: "WhatsApp Directo", desc: "Atención inmediata", icon: "fa-brands fa-whatsapp", color: "bg-green-700", href: "https://wa.me/50379684174" }
       ],
       authorities: [
         { role: "Dirección General / Pastor", name: "Pastor Roger Barahona", desc: "Guía espiritual y liderazgo institucional del Colegio Amigos de Israel.", initials: "RB", photo: "" },
@@ -1011,7 +1007,7 @@
       document.getElementById('ui-school-name').textContent = siteData.schoolName;
       document.getElementById('ui-school-sub').textContent = siteData.schoolSub;
       document.getElementById('ui-topbar-badge').textContent = siteData.topbarBadge;
-      document.getElementById('ui-topbar-address').innerHTML = `<i class="fa-solid fa-location-dot text-amber-400 mr-1"></i> ${siteData.address}`;
+      document.getElementById('ui-topbar-address').innerHTML = `<i class="fa-solid fa-location-dot text-cai-gold mr-1"></i> ${siteData.address}`;
       document.getElementById('ui-contact-address').textContent = siteData.address;
       document.getElementById('ui-contact-route').textContent = siteData.routeInfo;
       document.getElementById('ui-mission-text').textContent = siteData.mission;
@@ -1064,21 +1060,21 @@
         slideEl.className = `hero-slide absolute inset-0 ${isActive ? 'opacity-100 z-20 scale-100' : 'opacity-0 z-10 scale-105 pointer-events-none'}`;
         const bgLayer = slide.image
           ? `<img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" />
-             <div class="absolute inset-0 bg-gradient-to-r from-cai-navy/95 via-cai-navy/80 to-cai-navy/35"></div>`
-          : `<div class="w-full h-full bg-gradient-to-br from-cai-navy via-[#0d355e] to-cai-blue/80"></div>`;
+             <div class="absolute inset-0 bg-gradient-to-r from-cai-navy/95 via-cai-navy/85 to-cai-blue/45"></div>`
+          : `<div class="w-full h-full bg-gradient-to-br from-cai-navy via-[#224e38] to-cai-blue"></div>`;
 
         slideEl.innerHTML = `
           ${bgLayer}
           <div class="absolute inset-0 flex items-center">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div class="max-w-2xl space-y-5">
-                <span class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                <span class="inline-flex items-center gap-2 bg-cai-gold/20 border border-cai-gold/45 text-cai-gold text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
                   <i class="fa-solid fa-star text-[10px]"></i> ${slide.badge}
                 </span>
                 <h1 class="font-display text-3xl sm:text-5xl font-black text-white leading-tight">
                   ${slide.title}
                 </h1>
-                <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                <p class="text-emerald-50/90 text-base sm:text-lg leading-relaxed">
                   ${slide.subtitle}
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3.5">
@@ -1086,7 +1082,7 @@
                     <span>${slide.ctaPrimary}</span>
                     <i class="fa-solid fa-arrow-right"></i>
                   </button>
-                  <a href="#oferta" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-6 py-3.5 rounded-xl text-sm backdrop-blur transition">
+                  <a href="#oferta" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-6 py-3.5 rounded-xl text-sm backdrop-blur transition">
                     ${slide.ctaSecondary}
                   </a>
                 </div>
@@ -1097,7 +1093,7 @@
         container.appendChild(slideEl);
 
         const dot = document.createElement('button');
-        dot.className = `h-2.5 rounded-full transition-all ${isActive ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/40 hover:bg-white/70'}`;
+        dot.className = `h-2.5 rounded-full transition-all ${isActive ? 'w-8 bg-cai-gold' : 'w-2.5 bg-white/40 hover:bg-white/70'}`;
         dot.onclick = () => goToSlide(idx);
         dots.appendChild(dot);
       });
@@ -1107,7 +1103,7 @@
       const grid = document.getElementById('ui-metrics-grid');
       grid.innerHTML = siteData.metrics.map(m => `
         <div class="p-5 sm:p-6 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-cai-light text-cai-blue flex items-center justify-center shrink-0 text-lg">
+          <div class="w-12 h-12 rounded-2xl bg-cai-light text-cai-blue border border-cai-blue/15 flex items-center justify-center shrink-0 text-lg">
             <i class="fa-solid ${m.icon}"></i>
           </div>
           <div>
@@ -1124,7 +1120,7 @@
         const iconClass = s.icon.includes('fa-') && !s.icon.startsWith('fa-brands') && !s.icon.startsWith('fa-solid') ? `fa-solid ${s.icon}` : s.icon;
         if (s.action === 'admission') {
           return `
-            <button onclick="openAdmissionModal()" class="card-hover bg-white p-5 rounded-2xl border border-slate-200/80 text-left flex flex-col justify-between group">
+            <button onclick="openAdmissionModal()" class="card-hover bg-white p-5 rounded-2xl border border-emerald-900/10 text-left flex flex-col justify-between group">
               <div class="w-11 h-11 rounded-xl ${s.color} text-white flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
                 <i class="${iconClass}"></i>
               </div>
@@ -1137,7 +1133,7 @@
         }
         if (s.level) {
           return `
-            <a href="#oferta" onclick="selectLevel('${s.level}')" class="card-hover bg-white p-5 rounded-2xl border border-slate-200/80 text-left flex flex-col justify-between group">
+            <a href="#oferta" onclick="selectLevel('${s.level}')" class="card-hover bg-white p-5 rounded-2xl border border-emerald-900/10 text-left flex flex-col justify-between group">
               <div class="w-11 h-11 rounded-xl ${s.color} text-white flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
                 <i class="${iconClass}"></i>
               </div>
@@ -1149,7 +1145,7 @@
           `;
         }
         return `
-          <a href="${s.href || '#'}" ${s.href && s.href.startsWith('http') ? 'target="_blank"' : ''} class="card-hover bg-white p-5 rounded-2xl border border-slate-200/80 text-left flex flex-col justify-between group">
+          <a href="${s.href || '#'}" ${s.href && s.href.startsWith('http') ? 'target="_blank"' : ''} class="card-hover bg-white p-5 rounded-2xl border border-emerald-900/10 text-left flex flex-col justify-between group">
             <div class="w-11 h-11 rounded-xl ${s.color} text-white flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
               <i class="${iconClass}"></i>
             </div>
@@ -1165,10 +1161,10 @@
     function renderAuthorities() {
       const list = document.getElementById('ui-authorities-list');
       list.innerHTML = siteData.authorities.map(a => `
-        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cai-slate border border-slate-100">
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cai-slate border border-emerald-900/10">
           ${a.photo
-            ? `<img src="${a.photo}" alt="${a.name}" class="w-14 h-14 rounded-2xl object-cover shrink-0 border border-slate-200" />`
-            : `<div class="w-14 h-14 rounded-2xl bg-cai-navy text-amber-300 font-display font-extrabold text-lg flex items-center justify-center shrink-0">${a.initials}</div>`
+            ? `<img src="${a.photo}" alt="${a.name}" class="w-14 h-14 rounded-2xl object-cover shrink-0 border-2 border-cai-gold" />`
+            : `<div class="w-14 h-14 rounded-2xl bg-cai-navy text-cai-gold border-2 border-cai-gold font-display font-extrabold text-lg flex items-center justify-center shrink-0">${a.initials}</div>`
           }
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-cai-blue">${a.role}</span>
@@ -1182,14 +1178,14 @@
     function renderNews() {
       const grid = document.getElementById('ui-news-grid');
       grid.innerHTML = siteData.news.map((n, index) => `
-        <article class="card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col justify-between">
+        <article class="card-hover bg-white rounded-3xl overflow-hidden border border-emerald-900/10 flex flex-col justify-between">
           <div>
             <div class="relative h-48 overflow-hidden bg-gradient-to-br from-cai-navy to-cai-blue flex items-center justify-center">
               ${n.image
                 ? `<img src="${n.image}" alt="${n.title}" class="w-full h-full object-cover" />`
-                : `<i class="fa-solid fa-school text-white/30 text-5xl"></i>`
+                : `<i class="fa-solid fa-school text-cai-gold/35 text-5xl"></i>`
               }
-              <span class="absolute top-3.5 left-3.5 bg-cai-navy/90 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur">
+              <span class="absolute top-3.5 left-3.5 bg-cai-navy/90 text-cai-gold border border-cai-gold/40 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur">
                 ${n.tag}
               </span>
             </div>
@@ -1212,10 +1208,10 @@
     function renderAgenda() {
       const grid = document.getElementById('ui-agenda-grid');
       grid.innerHTML = siteData.agenda.map(item => `
-        <div class="bg-cai-slate rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+        <div class="bg-cai-slate rounded-2xl p-5 border border-emerald-900/10 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="bg-cai-navy text-amber-300 font-display font-extrabold text-xs px-3 py-1 rounded-lg">${item.day}</span>
+              <span class="bg-cai-navy text-cai-gold font-display font-extrabold text-xs px-3 py-1 rounded-lg">${item.day}</span>
               <span class="text-[11px] font-bold text-cai-blue uppercase">${item.category}</span>
             </div>
             <h3 class="font-display font-bold text-base text-cai-navy">${item.title}</h3>
@@ -1237,27 +1233,27 @@
 
     function selectLevel(levelKey) {
       document.querySelectorAll('.level-tab').forEach(btn => {
-        btn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        btn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-light text-cai-navy hover:bg-emerald-100';
       });
       const activeBtn = document.getElementById(`tab-${levelKey}`);
       if (activeBtn) {
-        activeBtn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-blue text-white shadow-md';
+        activeBtn.className = 'level-tab px-6 py-3 rounded-xl font-bold text-sm transition bg-cai-blue text-white shadow-md border-b-2 border-cai-gold';
       }
 
       const info = LEVELS_INFO[levelKey];
       const container = document.getElementById('level-detail-card');
       container.innerHTML = `
         <div class="grid lg:grid-cols-12">
-          <div class="lg:col-span-4 bg-gradient-to-br from-cai-navy to-cai-blue text-white p-8 flex flex-col justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-white/15 text-amber-300 flex items-center justify-center text-2xl">
+          <div class="lg:col-span-4 bg-gradient-to-br from-cai-navy to-cai-blue text-white p-8 flex flex-col justify-between border-b-4 lg:border-b-0 lg:border-r-4 border-cai-gold">
+            <div class="w-14 h-14 rounded-2xl bg-white/15 text-cai-gold flex items-center justify-center text-2xl">
               <i class="fa-solid ${info.icon}"></i>
             </div>
             <div class="mt-8">
-              <span class="inline-block bg-amber-400 text-cai-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full">
+              <span class="inline-block bg-cai-gold text-cai-navy font-extrabold text-xs px-3.5 py-1.5 rounded-full">
                 ${info.badge}
               </span>
               <h4 class="font-display font-extrabold text-xl mt-3">Año Lectivo 2027</h4>
-              <p class="text-xs text-slate-200 mt-1">Inscripciones abiertas en Km 67 Calle Bypass, Santa Ana.</p>
+              <p class="text-xs text-emerald-100 mt-1">Inscripciones abiertas en Km 67 Calle Bypass, Santa Ana.</p>
             </div>
           </div>
           <div class="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-between">
@@ -1272,7 +1268,7 @@
                   </li>
                 `).join('')}
               </ul>
-              <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200/80 text-xs text-slate-600">
+              <div class="mt-6 p-4 rounded-2xl bg-white border border-emerald-900/10 text-xs text-slate-600">
                 <strong class="text-cai-navy uppercase tracking-wider block mb-1">Requisitos de Matrícula 2027:</strong>
                 ${info.requirements}
               </div>
@@ -1281,8 +1277,8 @@
               <button onclick="openAdmissionModal('${info.title}')" class="bg-cai-blue hover:bg-cai-navy text-white font-bold px-6 py-3 rounded-xl text-sm transition">
                 Solicitar Cupo en ${info.title}
               </button>
-              <a href="https://wa.me/${siteData.wa1}?text=Hola,%20deseo%20informaci%C3%B3n%20sobre%20${encodeURIComponent(info.title)}%20para%20el%202027" target="_blank" class="bg-white hover:bg-slate-100 text-cai-navy border border-slate-200 font-bold px-5 py-3 rounded-xl text-sm transition inline-flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-emerald-600"></i> Consultar Aranceles
+              <a href="https://wa.me/${siteData.wa1}?text=Hola,%20deseo%20informaci%C3%B3n%20sobre%20${encodeURIComponent(info.title)}%20para%20el%202027" target="_blank" class="bg-white hover:bg-cai-light text-cai-navy border border-emerald-900/15 font-bold px-5 py-3 rounded-xl text-sm transition inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-cai-blue"></i> Consultar Aranceles
               </a>
             </div>
           </div>
@@ -1342,7 +1338,7 @@
         `• *Teléfono:* ${encodeURIComponent(phone)}`;
 
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i> <span>Registrar y Enviar por WhatsApp</span>';
+      btn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg text-cai-gold"></i> <span>Registrar y Enviar por WhatsApp</span>';
       closeAdmissionModal();
       window.open(`https://wa.me/${line}?text=${message}`, '_blank');
     }
@@ -1422,7 +1418,7 @@
       const bar = document.getElementById('cms-status-bar');
       const txt = document.getElementById('cms-status-text');
       bar.className = `px-6 py-2.5 text-xs font-semibold border-b flex items-center justify-between ${
-        isError ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+        isError ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-cai-light text-cai-navy border-cai-blue/20'
       }`;
       txt.textContent = msg;
       bar.classList.remove('hidden');
@@ -1448,7 +1444,6 @@
       showCmsStatus('Credenciales de acceso actualizadas.');
     }
 
-    // Compress image to DataURL so it lives directly inside Firebase Realtime Database
     function imageFileToDataUrl(file, maxWidth = 960, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1488,7 +1483,7 @@
           dataUrl = await imageFileToDataUrl(file, 260, 0.85);
           siteData.logoUrl = dataUrl;
         } else if (targetType === 'authority') {
-          dataUrl = await imageFileToDataUrl(file, 300, 0.78);
+          dataUrl = await imageFileToDataUrl(file, 260, 0.78);
           siteData.authorities[index].photo = dataUrl;
         } else if (targetType === 'slide') {
           dataUrl = await imageFileToDataUrl(file, 1100, 0.72);
@@ -1573,7 +1568,7 @@
             <input id="slide-title-${idx}" type="text" value="${s.title}" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" placeholder="Título principal" />
             <textarea id="slide-sub-${idx}" rows="2" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs">${s.subtitle}</textarea>
             <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
-              <span class="text-xs text-slate-600">${s.image ? 'Imagen guardada en la base de datos' : 'Fondo institucional degradado activo'}</span>
+              <span class="text-xs text-slate-600">${s.image ? 'Imagen guardada en la base de datos' : 'Fondo verde musgo institucional activo'}</span>
               <div class="flex items-center gap-2">
                 <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">
                   <i class="fa-solid fa-upload mr-1"></i> Subir Imagen a BD
