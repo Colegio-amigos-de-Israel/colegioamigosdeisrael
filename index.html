@@ -501,7 +501,7 @@
           </div>
           <h4 class="font-display font-extrabold text-xl">Colegio Amigos de Israel · Santa Ana</h4>
           <p class="text-sm text-emerald-100/90 max-w-md mt-1.5">
-            Configura el enlace de tu video de 11 segundos en el Panel Admin (pestaña 1) para reproducirlo aquí al abrir la página.
+            Sube tu video de 11 segundos desde el Panel Admin (pestaña 1) para reproducirlo aquí al abrir la página.
           </p>
         </div>
       </div>
@@ -609,7 +609,7 @@
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="font-display text-xl font-extrabold text-cai-navy">Panel de Administración CAI</h3>
-      <p class="text-xs text-slate-500 mt-1">Gestión web, oferta educativa, mapa, imágenes en Firebase y reservas 2027.</p>
+      <p class="text-xs text-slate-500 mt-1">Gestión web, video de bienvenida, oferta educativa, mapa, imágenes y reservas 2027.</p>
       <form onsubmit="verifyAdminLogin(event)" class="mt-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Usuario</label>
@@ -638,7 +638,7 @@
           </div>
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg">Editor Web & Base de Datos CAI</h3>
-            <p class="text-[11px] text-emerald-100">Las imágenes, etapas educativas, mapa y textos se guardan directo en Firebase</p>
+            <p class="text-[11px] text-emerald-100">El video de bienvenida, imágenes, etapas educativas, mapa y textos se guardan directo en Firebase</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
@@ -661,7 +661,7 @@
       <!-- CMS Navigation Tabs -->
       <div class="bg-slate-100 px-6 py-3 flex flex-wrap gap-2 border-b border-slate-200">
         <button onclick="switchCmsTab('general')" id="cmstab-general" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
-          <i class="fa-solid fa-school mr-1.5"></i>1. Identidad, Mapa & Contacto
+          <i class="fa-solid fa-school mr-1.5"></i>1. Identidad, Video & Mapa
         </button>
         <button onclick="switchCmsTab('hero')" id="cmstab-hero" class="cms-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 shadow-sm">
           <i class="fa-solid fa-images mr-1.5"></i>2. Carrusel Hero
@@ -683,10 +683,10 @@
       <!-- CMS Body -->
       <div class="p-6 sm:p-8 max-h-[72vh] overflow-y-auto space-y-6">
 
-        <!-- TAB 1: GENERAL, MAP & IDENTITY -->
+        <!-- TAB 1: GENERAL, VIDEO, MAP & IDENTITY -->
         <div id="cms-view-general" class="cms-view space-y-5">
           <div class="bg-cai-light border border-cai-blue/20 rounded-2xl p-4 text-xs text-cai-navy leading-relaxed">
-            <strong>Almacenamiento directo en Base de Datos:</strong> Al seleccionar una imagen desde tu dispositivo o actualizar la ubicación del mapa, se guarda directamente en Firebase Realtime Database.
+            <strong>Almacenamiento directo en Base de Datos:</strong> Al elegir el video de bienvenida (`.mp4` / `.webm`) o una imagen desde tu dispositivo, se guarda directamente en Firebase Realtime Database sin necesitar servidores externos.
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -719,24 +719,35 @@
               </div>
             </div>
 
-            <!-- POPUP DE BIENVENIDA CON VIDEO DE 11 SEGUNDOS -->
-            <div class="sm:col-span-2 bg-cai-light/60 p-5 rounded-2xl border-2 border-cai-blue/25 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- POPUP DE BIENVENIDA CON SUBIDA DIRECTA DE VIDEO DE 11 SEGUNDOS -->
+            <div class="sm:col-span-2 bg-cai-light/60 p-5 rounded-2xl border-2 border-cai-blue/25 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 class="font-display font-extrabold text-sm text-cai-navy">
                     <i class="fa-solid fa-clapperboard mr-1.5 text-cai-blue"></i>Popup de Bienvenida (Video de 11 Segundos · 1 vez cada 24h)
                   </h4>
-                  <p class="text-[11px] text-slate-600">Pega el enlace directo del video (`.mp4` / `.webm`) de bienvenida. Se detendrá automáticamente a los 11 segundos y no volverá a abrirse hasta cumplir 24 horas.</p>
+                  <p class="text-[11px] text-slate-600">Sube tu video `.mp4` / `.webm` directamente desde tu dispositivo (ideal hasta 6 MB). Se corta automáticamente a los 11 segundos y solo vuelve a salir tras 24 horas.</p>
                 </div>
-                <button type="button" onclick="triggerWelcomePopupPreview()" class="bg-cai-navy hover:bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
-                  <i class="fa-solid fa-play mr-1"></i> Probar Popup Ahora
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer bg-cai-blue hover:bg-cai-navy text-white px-3.5 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-file-video"></i> Subir Video desde Dispositivo
+                    <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleWelcomeVideoUploadToDB(event)" />
+                  </label>
+                  <button type="button" onclick="clearWelcomeVideoField()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2 rounded-xl text-xs font-bold transition">
+                    Quitar
+                  </button>
+                  <button type="button" onclick="triggerWelcomePopupPreview()" class="bg-cai-navy hover:bg-cai-blue text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                    <i class="fa-solid fa-play mr-1"></i> Probar Popup Ahora
+                  </button>
+                </div>
               </div>
+
+              <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-slate-200">
+                <span id="status-welcome-video" class="text-xs font-bold text-cai-navy">Sin video cargado</span>
+                <span class="text-[11px] text-slate-500">Duración máx. en ventana: 11 seg</span>
+              </div>
+
               <div class="grid sm:grid-cols-2 gap-3">
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">URL del Video de Bienvenida (11s)</label>
-                  <input id="edit-welcome-video-url" type="url" placeholder="https://.../bienvenida-cai-11s.mp4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
-                </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Popup</label>
                   <input id="edit-welcome-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold" />
@@ -1317,6 +1328,63 @@
       openWelcomePopup(true);
     }
 
+    function updateWelcomeVideoStatusLabel() {
+      const statusEl = document.getElementById('status-welcome-video');
+      if (!statusEl) return;
+      const val = (siteData.welcomeVideoUrl || '').trim();
+      if (!val) {
+        statusEl.textContent = 'Sin video cargado';
+      } else if (val.startsWith('data:video/')) {
+        const approxKb = Math.round((val.length * 3) / 4 / 1024);
+        const approxMb = (approxKb / 1024).toFixed(2);
+        statusEl.textContent = `Video subido directo en la base de datos (${approxMb} MB)`;
+      } else {
+        statusEl.textContent = 'Video guardado en base de datos';
+      }
+    }
+
+    async function handleWelcomeVideoUploadToDB(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      collectFormDataIntoSiteData();
+      const maxRecommendedBytes = 6 * 1024 * 1024; // ~6 MB máx. para Realtime Database
+      if (file.size > maxRecommendedBytes) {
+        showCmsStatus('El video supera 6 MB. Comprímelo un poco (tu video de 2 MB funciona perfecto) e inténtalo de nuevo.', true);
+        return;
+      }
+
+      showCmsStatus(`Subiendo "${file.name}" (${(file.size / (1024 * 1024)).toFixed(2)} MB) a la base de datos...`);
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        siteData.welcomeVideoUrl = dataUrl;
+        updateWelcomeVideoStatusLabel();
+        localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
+
+        if (window.saveSiteConfigToDB) {
+          await window.saveSiteConfigToDB(siteData);
+          showCmsStatus('¡Video de bienvenida guardado directamente en la base de datos! Haz clic en "Probar Popup Ahora".');
+        } else {
+          showCmsStatus('Video cargado. Presiona "Guardar Todo en Base de Datos" para publicar.');
+        }
+      } catch (err) {
+        showCmsStatus('No se pudo cargar o guardar el video en Firebase. Verifica tu conexión o el tamaño del archivo.', true);
+      }
+    }
+
+    function clearWelcomeVideoField() {
+      collectFormDataIntoSiteData();
+      siteData.welcomeVideoUrl = '';
+      updateWelcomeVideoStatusLabel();
+      showCmsStatus('Video quitado. Presiona "Guardar Todo en Base de Datos" para confirmar.');
+    }
+
     window.getLocalNextSequence = () => {
       const current = parseInt(localStorage.getItem('cai_reserva_seq_2027') || '0', 10);
       return current + 1;
@@ -1383,6 +1451,9 @@
             }
             localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
             renderAll();
+            if (!welcomeHasTriggeredOnSession && siteData.welcomeVideoUrl) {
+              openWelcomePopup(false);
+            }
           });
         }
       }, 150);
@@ -1865,7 +1936,7 @@
     });
 
     // ==========================================
-    // 6. ADMIN PANEL & DIRECT DB IMAGE STORAGE
+    // 6. ADMIN PANEL & DIRECT DB MEDIA STORAGE
     // ==========================================
     function openAdminAccess() {
       document.getElementById('admin-login-modal').classList.remove('hidden');
@@ -2035,9 +2106,9 @@
     function populateCmsEditors() {
       document.getElementById('edit-school-name').value = siteData.schoolName;
       document.getElementById('edit-school-sub').value = siteData.schoolSub;
-      document.getElementById('edit-welcome-video-url').value = siteData.welcomeVideoUrl || '';
       document.getElementById('edit-welcome-title').value = siteData.welcomeTitle || DEFAULT_SITE_DATA.welcomeTitle;
       document.getElementById('edit-welcome-enabled').checked = siteData.welcomeEnabled !== false;
+      updateWelcomeVideoStatusLabel();
       document.getElementById('edit-topbar-badge').value = siteData.topbarBadge;
       document.getElementById('edit-wa-1').value = REGISTRO_ACADEMICO_WA;
       document.getElementById('edit-wa-2').value = COLECTURIA_WA;
@@ -2221,7 +2292,6 @@
       if (schoolNameEl) {
         siteData.schoolName = schoolNameEl.value;
         siteData.schoolSub = document.getElementById('edit-school-sub').value;
-        siteData.welcomeVideoUrl = document.getElementById('edit-welcome-video-url').value.trim();
         siteData.welcomeTitle = document.getElementById('edit-welcome-title').value.trim() || DEFAULT_SITE_DATA.welcomeTitle;
         siteData.welcomeEnabled = document.getElementById('edit-welcome-enabled').checked;
         siteData.topbarBadge = document.getElementById('edit-topbar-badge').value;
@@ -2361,7 +2431,7 @@
         localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
         if (window.saveSiteConfigToDB) {
           await window.saveSiteConfigToDB(siteData);
-          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios, etapas educativas, mapa e imágenes ya están en vivo.');
+          showCmsStatus('¡Guardado con éxito en la base de datos! Todos los cambios, video, etapas educativas, mapa e imágenes ya están en vivo.');
         } else {
           showCmsStatus('Guardado en caché local. Verifica la conexión a Firebase.');
         }
