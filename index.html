@@ -209,7 +209,7 @@
         <p class="text-sm text-slate-600 max-w-md">Herramientas institucionales para padres de familia, estudiantes, docentes y aspirantes de nuevo ingreso.</p>
       </div>
 
-      <div id="ui-services-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+      <div id="ui-services-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
     </div>
   </section>
 
@@ -907,7 +907,6 @@
       ],
       services: [
         { title: "Nuevo Ingreso", desc: "Reserva con folio 2027", icon: "fa-user-plus", color: "bg-cai-blue", action: "admission" },
-        { title: "Sistema de Notas CAI", desc: "Control académico 2027", icon: "fa-laptop-file", color: "bg-cai-navy", href: "#portal-servicios" },
         { title: "Parvularia", desc: "Estimulación y valores", icon: "fa-shapes", color: "bg-emerald-700", level: "parvularia" },
         { title: "Educación Básica", desc: "1° a 9° Grado", icon: "fa-book-open-reader", color: "bg-cai-blue", level: "basica" },
         { title: "Bachillerato", desc: "Preparación superior", icon: "fa-award", color: "bg-teal-800", level: "bachillerato" },
@@ -1016,7 +1015,11 @@
       const cached = localStorage.getItem('cai_site_db_cache');
       if (cached) {
         try {
-          siteData = { ...DEFAULT_SITE_DATA, ...JSON.parse(cached) };
+          const parsed = JSON.parse(cached);
+          siteData = { ...DEFAULT_SITE_DATA, ...parsed };
+          if (Array.isArray(parsed.services)) {
+            siteData.services = parsed.services.filter(s => !/sistema de notas/i.test(s.title || ''));
+          }
         } catch (e) {}
       }
       siteData.wa1 = REGISTRO_ACADEMICO_WA;
@@ -1028,6 +1031,9 @@
           clearInterval(waitDb);
           window.subscribeSiteConfigFromDB((remoteData) => {
             siteData = { ...DEFAULT_SITE_DATA, ...remoteData, wa1: REGISTRO_ACADEMICO_WA, wa2: COLECTURIA_WA };
+            if (Array.isArray(siteData.services)) {
+              siteData.services = siteData.services.filter(s => !/sistema de notas/i.test(s.title || ''));
+            }
             localStorage.setItem('cai_site_db_cache', JSON.stringify(siteData));
             renderAll();
           });
@@ -1161,7 +1167,8 @@
 
     function renderServices() {
       const grid = document.getElementById('ui-services-grid');
-      grid.innerHTML = siteData.services.map(s => {
+      const filteredServices = (siteData.services || []).filter(s => !/sistema de notas/i.test(s.title || ''));
+      grid.innerHTML = filteredServices.map(s => {
         const iconClass = s.icon.includes('fa-') && !s.icon.startsWith('fa-brands') && !s.icon.startsWith('fa-solid') ? `fa-solid ${s.icon}` : s.icon;
         if (s.action === 'admission') {
           return `
