@@ -396,9 +396,9 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-          <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cai-navy/95 text-white px-4 py-3 rounded-2xl backdrop-blur shadow-lg text-xs">
-            <p class="font-bold text-white">Colegio Amigos de Israel · Santa Ana</p>
-            <p class="text-emerald-100 mt-0.5">Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)</p>
+          <div id="ui-map-pin-card" class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cai-navy/95 text-white px-4 py-3 rounded-2xl backdrop-blur shadow-lg text-xs">
+            <p id="ui-map-pin-title" class="font-bold text-white">Colegio Amigos de Israel · Santa Ana</p>
+            <p id="ui-map-pin-sub" class="text-emerald-100 mt-0.5">Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)</p>
           </div>
         </div>
       </div>
@@ -411,8 +411,11 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-cai-blue text-white font-display font-black flex items-center justify-center">CAI</div>
-            <span class="font-display font-extrabold text-white text-base">COLEGIO AMIGOS DE ISRAEL</span>
+            <div class="w-11 h-11 rounded-full bg-cai-light flex items-center justify-center overflow-hidden shrink-0">
+              <img id="ui-footer-logo-img" src="" alt="Escudo Colegio Amigos de Israel" class="w-full h-full object-cover rounded-full hidden" />
+              <div id="ui-footer-logo-fallback" class="w-full h-full rounded-full bg-cai-blue text-white font-display font-black flex items-center justify-center">CAI</div>
+            </div>
+            <span id="ui-footer-school-name" class="font-display font-extrabold text-white text-base">COLEGIO AMIGOS DE ISRAEL</span>
           </div>
           <p class="text-sm text-emerald-100/70 leading-relaxed">
             Institución educativa cristiana dedicada a la formación integral de la niñez y juventud santaneca en Parvularia, Básica y Bachillerato.
@@ -441,7 +444,7 @@
 
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contacto Santa Ana</h4>
-          <ul class="space-y-2.5 text-sm text-emerald-100/75">
+          <ul id="ui-footer-contact-list" class="space-y-2.5 text-sm text-emerald-100/75">
             <li><i class="fa-solid fa-location-dot text-white mr-2"></i>Km 67 Calle Bypass, Carretera a Metapán</li>
             <li><i class="fa-solid fa-bus text-white mr-2"></i>Acceso Ruta 51F</li>
             <li><i class="fa-solid fa-phone text-white mr-2"></i>Registro Académico: (+503) 7968-4174</li>
@@ -666,6 +669,22 @@
               <input id="edit-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
             <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ruta / Transporte Público</label>
+              <input id="edit-route" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Coordenadas o Lugar en Mapa (Lat,Lng o Dirección)</label>
+              <input id="edit-map-query" type="text" placeholder="Ej. 14.0125,-89.5597" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título del Pin en el Mapa</label>
+              <input id="edit-map-pin-title" type="text" placeholder="Ej. Colegio Amigos de Israel · Santa Ana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Referencia del Pin en el Mapa</label>
+              <input id="edit-map-pin-sub" type="text" placeholder="Ej. Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Misión Institucional</label>
               <textarea id="edit-mission" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
             </div>
@@ -869,6 +888,9 @@
       topbarBadge: "Matrícula Abierta 2027",
       address: "Km 67 Calle Bypass, Carretera a Metapán, Santa Ana, El Salvador.",
       routeInfo: "Ruta de buses 51F con parada accesible frente al sector Bypass.",
+      mapQuery: "14.0125,-89.5597",
+      mapPinTitle: "Colegio Amigos de Israel · Santa Ana",
+      mapPinSub: "Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)",
       wa1: REGISTRO_ACADEMICO_WA,
       wa2: COLECTURIA_WA,
       mission: "Formar estudiantes íntegros con sólidas competencias académicas, tecnológicas y espirituales, capaces de servir y transformar positivamente su comunidad.",
@@ -1054,6 +1076,7 @@
 
     function renderAll() {
       document.getElementById('ui-school-name').textContent = siteData.schoolName;
+      document.getElementById('ui-footer-school-name').textContent = siteData.schoolName;
       document.getElementById('ui-school-sub').textContent = siteData.schoolSub;
       document.getElementById('ui-topbar-badge').textContent = siteData.topbarBadge;
       document.getElementById('ui-topbar-address').innerHTML = `<i class="fa-solid fa-location-dot text-white mr-1"></i> ${siteData.address}`;
@@ -1062,15 +1085,36 @@
       document.getElementById('ui-mission-text').textContent = siteData.mission;
       document.getElementById('ui-vision-text').textContent = siteData.vision;
 
+      const mapQuery = (siteData.mapQuery || '14.0125,-89.5597').trim();
+      const mapIframe = document.getElementById('ui-map-iframe');
+      if (mapIframe) {
+        mapIframe.src = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
+      }
+      const pinTitle = document.getElementById('ui-map-pin-title');
+      const pinSub = document.getElementById('ui-map-pin-sub');
+      if (pinTitle) pinTitle.textContent = siteData.mapPinTitle || `${siteData.schoolName} · Santa Ana`;
+      if (pinSub) pinSub.textContent = siteData.mapPinSub || siteData.address;
+
       const logoImg = document.getElementById('ui-logo-img');
       const logoFallback = document.getElementById('ui-logo-fallback');
+      const footerLogoImg = document.getElementById('ui-footer-logo-img');
+      const footerLogoFallback = document.getElementById('ui-footer-logo-fallback');
       if (siteData.logoUrl) {
         logoImg.src = siteData.logoUrl;
         logoImg.classList.remove('hidden');
         logoFallback.classList.add('hidden');
+        if (footerLogoImg && footerLogoFallback) {
+          footerLogoImg.src = siteData.logoUrl;
+          footerLogoImg.classList.remove('hidden');
+          footerLogoFallback.classList.add('hidden');
+        }
       } else {
         logoImg.classList.add('hidden');
         logoFallback.classList.remove('hidden');
+        if (footerLogoImg && footerLogoFallback) {
+          footerLogoImg.classList.add('hidden');
+          footerLogoFallback.classList.remove('hidden');
+        }
       }
 
       const regFormatted = formatPhoneDisplay(REGISTRO_ACADEMICO_WA);
@@ -1087,6 +1131,16 @@
       const waLink2 = document.getElementById('ui-wa-link-2');
       waLink2.href = `https://wa.me/${COLECTURIA_WA}`;
       waLink2.textContent = colFormatted;
+
+      const footerContactList = document.getElementById('ui-footer-contact-list');
+      if (footerContactList) {
+        footerContactList.innerHTML = `
+          <li><i class="fa-solid fa-location-dot text-white mr-2"></i>${siteData.address}</li>
+          <li><i class="fa-solid fa-bus text-white mr-2"></i>${siteData.routeInfo}</li>
+          <li><i class="fa-solid fa-phone text-white mr-2"></i>Registro Académico: ${regFormatted}</li>
+          <li><i class="fa-solid fa-phone text-white mr-2"></i>Colecturía: ${colFormatted}</li>
+        `;
+      }
 
       document.getElementById('ui-wa-btn-direct').href = `https://wa.me/${REGISTRO_ACADEMICO_WA}?text=Hola%20Colegio%20Amigos%20de%20Israel,%20deseo%20informaci%C3%B3n%20de%20Registro%20Acad%C3%A9mico%202027`;
 
@@ -1597,6 +1651,10 @@
       document.getElementById('edit-wa-1').value = REGISTRO_ACADEMICO_WA;
       document.getElementById('edit-wa-2').value = COLECTURIA_WA;
       document.getElementById('edit-address').value = siteData.address;
+      document.getElementById('edit-route').value = siteData.routeInfo || '';
+      document.getElementById('edit-map-query').value = siteData.mapQuery || '14.0125,-89.5597';
+      document.getElementById('edit-map-pin-title').value = siteData.mapPinTitle || `${siteData.schoolName} · Santa Ana`;
+      document.getElementById('edit-map-pin-sub').value = siteData.mapPinSub || siteData.address;
       document.getElementById('edit-mission').value = siteData.mission;
       document.getElementById('edit-vision').value = siteData.vision;
 
@@ -1703,6 +1761,10 @@
         siteData.wa1 = REGISTRO_ACADEMICO_WA;
         siteData.wa2 = COLECTURIA_WA;
         siteData.address = document.getElementById('edit-address').value;
+        siteData.routeInfo = document.getElementById('edit-route').value;
+        siteData.mapQuery = document.getElementById('edit-map-query').value.trim() || '14.0125,-89.5597';
+        siteData.mapPinTitle = document.getElementById('edit-map-pin-title').value;
+        siteData.mapPinSub = document.getElementById('edit-map-pin-sub').value;
         siteData.mission = document.getElementById('edit-mission').value;
         siteData.vision = document.getElementById('edit-vision').value;
         siteData.authorities.forEach((a, idx) => {
