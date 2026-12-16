@@ -454,7 +454,7 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
-        <p>© Derechos Reservados <span id="footer-year">2027</span> · Colegio Amigos de Israel, Santa Ana, El Salvador.</p>
+        <p id="ui-footer-copyright">© Derechos Reservados 2027 · Colegio Amigos de Israel, Santa Ana, El Salvador.</p>
         <div class="flex items-center gap-4">
           <span>Formando generaciones con propósito y excelencia académica.</span>
           <button onclick="openAdminAccess()" class="inline-flex items-center gap-1.5 text-emerald-100 hover:text-white transition font-semibold border border-white/15 hover:border-white/40 px-2.5 py-1 rounded-lg">
@@ -719,6 +719,10 @@
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ruta / Transporte Público</label>
               <input id="edit-route" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Texto de Derechos Reservados (Pie de Página)</label>
+              <input id="edit-footer-copyright" type="text" placeholder="© Derechos Reservados 2027 · Colegio Amigos de Israel, Santa Ana, El Salvador." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Misión Institucional</label>
               <textarea id="edit-mission" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
@@ -976,6 +980,7 @@
       topbarBadge: "Matrícula Abierta 2027",
       address: "Km 67 Calle Bypass, Carretera a Metapán, Santa Ana, El Salvador.",
       routeInfo: "Ruta de buses 51F con parada accesible frente al sector Bypass.",
+      footerCopyright: "© Derechos Reservados 2027 · Colegio Amigos de Israel, Santa Ana, El Salvador.",
       mapQuery: "14.0125,-89.5597",
       mapPinTitle: "Colegio Amigos de Israel · Santa Ana",
       mapPinSub: "Km 67 Calle Bypass, Carretera a Metapán (Ruta 51F)",
@@ -1172,6 +1177,11 @@
       document.getElementById('ui-contact-route').textContent = siteData.routeInfo;
       document.getElementById('ui-mission-text').textContent = siteData.mission;
       document.getElementById('ui-vision-text').textContent = siteData.vision;
+
+      const footerCopyEl = document.getElementById('ui-footer-copyright');
+      if (footerCopyEl) {
+        footerCopyEl.textContent = siteData.footerCopyright || DEFAULT_SITE_DATA.footerCopyright;
+      }
 
       const cleanMapQuery = normalizeMapQuery(siteData.mapQuery);
       const mapIframe = document.getElementById('ui-map-iframe');
@@ -1782,6 +1792,7 @@
       document.getElementById('edit-wa-2').value = COLECTURIA_WA;
       document.getElementById('edit-address').value = siteData.address;
       document.getElementById('edit-route').value = siteData.routeInfo || '';
+      document.getElementById('edit-footer-copyright').value = siteData.footerCopyright || DEFAULT_SITE_DATA.footerCopyright;
       document.getElementById('edit-map-query').value = siteData.mapQuery || '14.0125,-89.5597';
       document.getElementById('edit-map-pin-title').value = siteData.mapPinTitle || `${siteData.schoolName} · Santa Ana`;
       document.getElementById('edit-map-pin-sub').value = siteData.mapPinSub || siteData.address;
@@ -1964,6 +1975,7 @@
         siteData.wa2 = COLECTURIA_WA;
         siteData.address = document.getElementById('edit-address').value;
         siteData.routeInfo = document.getElementById('edit-route').value;
+        siteData.footerCopyright = document.getElementById('edit-footer-copyright').value.trim() || DEFAULT_SITE_DATA.footerCopyright;
         siteData.mapQuery = document.getElementById('edit-map-query').value.trim() || '14.0125,-89.5597';
         siteData.mapPinTitle = document.getElementById('edit-map-pin-title').value;
         siteData.mapPinSub = document.getElementById('edit-map-pin-sub').value;
